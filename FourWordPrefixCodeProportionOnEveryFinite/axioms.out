@@ -1,0 +1,400 @@
+'FourWordPrefixCodeProportionOnEveryFinite.xi_two_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.slack_mul_rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.isUD_subtuple_and_of_isPrefixFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.prCount_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_mcmillan_tfae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.one_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.one_letter_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.binary_one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.two_families_at_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_321' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_four_111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_lt_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_ones'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_replicate_lt'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.K_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.Dangling.injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.Dangling.no_match' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.K_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.K_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.K_lt_one_of_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.K_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.K_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.K_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.K_replicate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.PF.injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.PF_ext_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.Pos.get' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_comps_add_extending_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_comps_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_factors_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_filter_border_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_filter_factor_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_not_extending_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_prefix_extensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_tup_pr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_tup_ud' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_word_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.card_words_with_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.cat_comp_some' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.cat_ext_map_some' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.count3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.eventually_extends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.eventually_udN_opt_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.eventually_ρ_cons_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.exists_desc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.exists_equiv_of_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.exists_growth_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.exists_map_some' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.exists_short_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ext_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.get_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.injective_cat_comp' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.injective_of_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.length_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.length_le_ud' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.mem_binTuples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.mem_binWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.mem_comps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.mem_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.no_window' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.not_injective_of_collision' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.prN_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.prN_le_udN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.prN_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.pr_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.pr_le_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.pr_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.pr_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.pr_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.pr_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.pr_pos'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.prefix_replicate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.token_of_occurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.tup_val_congr' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.udN_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.udN_opt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_321' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_cons_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_cons_le'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_le_of_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ud_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.val_optEquiv_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ρ_cons_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ρ_cons_ge'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ρ_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ρ_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ρ_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.Woryna.ρ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.cN_le_of_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.cN_mono'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.c_1_2'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.c_21_4'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.chain_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.eventually_K_cons_lt'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.exists_ofFn_eq' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.exists_slack_mul_rho_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.fval_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.get_ofFn_comp' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.isPrefixFree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kr_le_one_of_injective'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.le_ud_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.le_xi_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.le_xi_succ_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.lower_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.lower_12c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.lower_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.lower_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.lower_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.lt_ρ_four_111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.nat_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ofFn_snoc_perm' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.one_le_ρ_ones'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.one_le_ρ_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.pos_21' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.pos_cons' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.pos_ofFn_iff' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.pos_one' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.pos_replicate'' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.pos_tail' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.pow_le_cN_ones'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.prCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.pr_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.pr_321' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.pr_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.rho_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.rset_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.slack_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udN_le_prN_const'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ud_21_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ud_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ud_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_add_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_le_ρ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_two_four_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ρ_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ρ_321' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ρ_four_111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ρ_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.cN_21_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.card_extending_cast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.card_words_letters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.dangling_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.exists_cat_eq_of_letters' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.extends_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.extends_iff_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.f_four_111' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.fib_le_cN_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.forall_mem_of_drop_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.injective_cat_iff_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.injective_ext_letters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.isUD_iff_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.le_of_mem_ofFn' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.ofFn_12' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.ofFn_12c' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.optLen_eq_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.perm_12c' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.prCount_snoc_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.prN_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.prN_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.pr_replicate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.rho_snoc_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.snocTup_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.snocTup_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udCount_snoc_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udN_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udN_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udN_opt_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udN_opt_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udN_opt_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udN_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ud_12c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.ud_21_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.snoc_ones_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.snoc_ones_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.snoc_11c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_four_11c_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_four_11cd_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.rho_four_111d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.rho_four_111d_strictAnti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.tendsto_rho_four_111d' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.f_four_11c_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.f_four_11c_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.tendsto_f_four_11c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.tendsto_rho_four_11cd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_sOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_sTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_sThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_sOne_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.slack_sOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.slack_sTwo_not_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.code_stair_second' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.code_zero_lengths' depends on axioms: [Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.codeGood_prefix' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.codeGood_ud' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.codeEqual_not_prefix' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.code_not_subsingleton' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.codeEqual_not_ud' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.codeSuffix_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.codeSuffix_not_prefix' depends on axioms: [propext, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udCount_sCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.prCount_sCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.udCount_sCore_ne_prCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.rho_sCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.rho_sCore_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.admissible_sCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.admissible_sTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.admissible_sFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.not_admissible_sThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.not_admissible_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_two_four_affirmative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_three_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_two_four_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_succ_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.slack_mul_rho_le_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_nonvacuous' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.xi_succ_nonvacuous' does not depend on any axioms
+'FourWordPrefixCodeProportionOnEveryFinite.slack_mul_rho_le_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.codeOne_prefix' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.isUD_subtuple_and_of_isPrefixFree_nonvacuous' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.prCount_snoc_nonvacuous' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.kraft_mcmillan_tfae_nonvacuous' depends on axioms: [propext]
+'FourWordPrefixCodeProportionOnEveryFinite.one_step_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.one_letter_words_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

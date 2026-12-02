@@ -1,0 +1,553 @@
+{
+  "schema_version": 2,
+  "target": "FourWordPrefixCodeProportionOnEveryFinite",
+  "pinned_commit": "21b3909",
+  "spec_commit": "21b3909",
+  "sources_sha256": "9062deff4f52803e1284693b3d712cd8c0e749bee65d536f84cbc16c10f2a093",
+  "packet_sha256": "aa624a007320e1e7df6e98aa74d16bce96a3af031197ad3dad1bbe0ebc8e31e3",
+  "first_reading_sha256": "92d183d3ace76e8596f5682c0f25348dd1bf41f2e9be7428d3a8feaa1b5a24fe",
+  "spec_author": {
+    "model": "claude-opus-5-5 (builder sessions)",
+    "family": "anthropic"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "gemini-4-neon-xhigh",
+      "family": "google",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "92d183d3ace76e8596f5682c0f25348dd1bf41f2e9be7428d3a8feaa1b5a24fe"
+    }
+  ],
+  "scope": {
+    "ceiling": "Woryna's four-word infimum on every finite alphabet, the general longest-word reduction (Theorem B), the eight supporting paper lemmas/proposition (lem:basic through prop:lower), and the two extremal families at four letters (sec:b4).",
+    "covered": [
+      "Theorem A (1)-(3): xi_{2,4} = 1/24, xi_{b,4} = (1 - 2/b)^2 for all b >= 3, and strict non-attainment rho_b(L) > xi_{b,4} for all b >= 2 and admissible L in Z_{>0}^4 (C1-C3).",
+      "Theorem B and its Lean split (B-i) finitary lower bound and (B-ii) density for all b >= 2 and m >= 1 (C4-C6).",
+      "Draft 1 paper lemmas lem:basic, lem:prcount, lem:kraft, lem:onestep, lem:density, lem:oneletter, lem:binary, and prop:lower (C7-C14).",
+      "Draft 2 section sec:b4: the two extremal families (1,1,1,d) and (1,1,c,d) at b = 4 approaching 1/4 without attaining it (C15)."
+    ],
+    "not_covered": [
+      "Uniqueness of an extremal family (explicitly disclaimed: at b = 4 both (1,1,1,d) and (1,1,c,d) approach 1/4).",
+      "Closed-form values of xi_{b,m} for m >= 5 beyond the general longest-word reduction (Theorem B).",
+      "Unexpanded LaTeX numeric macro examples \\val{rho4_d2} and \\val{rho4_d3} in sec:b4 (illustrative instances of the proved closed form at d = 2, 3)."
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "xi_{2,4} = 1/24.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.xi_two_four",
+      "blind_theorem": "PrefixCodeProportion.theoremA_binary",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.xi_two_four_iff",
+      "lean_statement_sha256": "67584c2320f582b6a83c0e9f3b099fb1ba3c89c8fb49b38d2a558059768ca2cc",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binder-free closed equality in ℝ (exact real division 1 / 24); two-way SpecEquiv bridge xi_two_four_iff to PrefixCodeProportion.theoremA_binary; exact blind back-translation agreement."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "xi_{b,4} = (1 - 2/b)^2 for every b >= 3.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.xi_four",
+      "blind_theorem": "PrefixCodeProportion.theoremA_large_alphabet",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.xi_four_iff",
+      "lean_statement_sha256": "b46802420303652f75629707535e96c643023a4bda5a5b62730850e4cb596bf6",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.xi_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Quantifies over b : ℕ with 3 ≤ b; exact real arithmetic (1 - 2 / (b : ℝ)) ^ 2; witnessed by xi_four_nonvacuous; two-way SpecEquiv bridge xi_four_iff."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "Non-attainment: for every b >= 2 and every admissible L in Z_{>0}^4, rho_b(L) > xi_{b,4} (strict).",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho",
+      "blind_theorem": "PrefixCodeProportion.theoremA_nonattainment",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.xi_four_lt_rho_iff",
+      "lean_statement_sha256": "afa8d2fe3bf7ace6c46449c428f5779c09a1a8775a2e3e381d1f3c2ecc602675",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Admissible b 4 L enforces positive lengths and 0 < udCount b 4 L; strict inequality in ℝ; witnessed by xi_four_lt_rho_nonvacuous; two-way SpecEquiv bridge xi_four_lt_rho_iff."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "For every b >= 2 and m >= 1, xi_{b,m+1} = inf { slack_b(L) * rho_b(L) : L in Z_{>0}^m, K_b(L) < 1 }.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.xi_succ",
+      "blind_theorem": "PrefixCodeProportion.theoremB",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.xi_succ_iff",
+      "lean_statement_sha256": "f46d864c3297a21dd169d16683b63a64461f85872427b1e48a6071699b6b571b",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.xi_succ_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact real sInf equality over positive m-tuples with kraft b m L < 1 (both sets nonempty and bounded below by 0 under 2 ≤ b, 1 ≤ m); witnessed by xi_succ_nonvacuous; two-way SpecEquiv bridge xi_succ_iff."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "(B-i) finitary lower bound: for every admissible (m+1)-profile L' there is an m-profile L with K_b(L) < 1 and rho_b(L') >= slack_b(L) rho_b(L)",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.slack_mul_rho_le",
+      "blind_theorem": "PrefixCodeProportion.theoremB_lower_bound",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.slack_mul_rho_le_imp",
+      "lean_statement_sha256": "becccf9b1985895a1f019ffdf5b5be287b9c791ee1c5d312833f26b9b492bd4c",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.slack_mul_rho_le_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact existential lower bound (the explicit drop-a-longest-word bound is also formalized in C10 one_step_bound); Spec is strictly stronger than SpecBlind by including m = 0, bridged via slack_mul_rho_le_imp."
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "(B-ii) density: for every m-profile L with K_b(L) < 1 and every eps > 0 there is c with rho_b(L, c) < slack_b(L) rho_b(L) + eps.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt",
+      "blind_theorem": "PrefixCodeProportion.theoremB_density",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.exists_rho_snoc_lt_imp",
+      "lean_statement_sha256": "f1eef2af290180490430fde2867a9ff85fe6719ab50aa4597610af13e1f36bdd",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Admissible b (m + 1) (Fin.snoc L c) forces 0 < c and 0 < udCount; ε : ℚ is logically equivalent to ε : ℝ by density of ℚ in ℝ; Spec includes m = 0 (strictly stronger than SpecBlind), bridged via exists_rho_snoc_lt_imp."
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "Let $(w_1,\\dots,w_m)$ be a code. \\begin{enumerate}[label=(\\alph*),leftmargin=*,nosep] \\item If it is uniquely decodable, so is every sub-tuple $(w_{i_1},\\dots,w_{i_k})$ with $i_1<\\dots<i_k$. \\item If it is a prefix code, it is uniquely decodable. \\end{enumerate}",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.isUD_subtuple_and_of_isPrefixFree",
+      "blind_theorem": "PrefixCodeProportion.lemma_basic_a, PrefixCodeProportion.lemma_basic_b",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.isUD_subtuple_iff_basic_ab",
+      "lean_statement_sha256": "5768c6c49ec3a35a30fd4a5c75abafa3d00ccc94893dce31a5651a7cf625866f",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.isUD_subtuple_and_of_isPrefixFree_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Explicit standing assumptions 2 ≤ b, 1 ≤ m, ∀ i, 0 < L i; StrictMono f captures i_1 < ... < i_k; full two-way SpecEquiv bridge isUD_subtuple_iff_basic_ab (k = 0 is tautologically UD)."
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "Let $P=(a_1,\\dots,a_m)$ be a profile and $c\\ge\\max_i a_i$. Then $|\\PR_b(P,c)|=b^c\\,\\sigma_b(P)\\,|\\PR_b(P)|$.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.prCount_snoc",
+      "blind_theorem": "PrefixCodeProportion.lemma_prcount",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.prCount_snoc_iff",
+      "lean_statement_sha256": "a2a66d21f8b99eb564411a9cfab7a316660fe3fc34fea41f4a40f68802b78353",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.prCount_snoc_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact rational identity under 2 ≤ b, 1 ≤ m, ∀ i, 0 < P i, ∀ i, P i ≤ c (which forces 0 < c; holds for all K_b(P) including K_b(P) ≥ 1); two-way SpecEquiv bridge prCount_snoc_iff."
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "For every profile $L$ the following are equivalent: $\\UD_b(L)\\ne\\emptyset$; $\\PR_b(L)\\ne\\emptyset$; $K_b(L)\\le 1$.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.kraft_mcmillan_tfae",
+      "blind_theorem": "PrefixCodeProportion.lemma_kraft",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.kraft_mcmillan_tfae_iff",
+      "lean_statement_sha256": "152e81081a466356c4d5a0bded7852b41bba55ae439528f5a88e4b81a53fd96a",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.kraft_mcmillan_tfae_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact List.TFAE pairwise equivalence of UD_b(L) nonempty, PR_b(L) nonempty, and kraft b m L ≤ 1 under 2 ≤ b, 1 ≤ m, ∀ i, 0 < L i; two-way SpecEquiv bridge kraft_mcmillan_tfae_iff."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "Let $P=(a_1,\\dots,a_m)$ with $m\\ge 1$, let $c\\ge\\max_i a_i$, and let $(P,c)$ be admissible. Then \\begin{enumerate}[label=(\\alph*),leftmargin=*,nosep] \\item the slack satisfies $\\sigma_b(P)\\ge b^{-c}>0$, the count of codes satisfies $|\\UD_b(P,c)|\\le b^c|\\UD_b(P)|$, and the count of prefix codes is $|\\PR_b(P,c)|=b^c\\sigma_b(P)|\\PR_b(P)|$; \\item $\\rho_b(P,c)\\ge \\sigma_b(P)\\rho_b(P)=f_b(P)$, with equality if and only if every $w\\in X^c$ extends every code in $\\UD_b(P)$ to a code in $\\UD_b(P,c)$; \\item if some $a_i=1$, then $|\\UD_b(P,c)|\\le (b^c-1)|\\UD_b(P)|$, and hence $\\rho_b(P,c)>f_b(P)$. \\end{enumerate}",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.one_step_bound",
+      "blind_theorem": "PrefixCodeProportion.lemma_onestep_a, PrefixCodeProportion.lemma_onestep_b, PrefixCodeProportion.lemma_onestep_c",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.one_step_bound_iff_abc",
+      "lean_statement_sha256": "b28b6fc95acddf78707b2cfabd41145481fb1932dfb53badfa06c9b8b98f3320",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.one_step_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "All three parts (a), (b), (c) faithfully formalized; extension condition in (b) is non-vacuous and unique (bridged by SpecEquiv.ext_cond_iff); part (c) count uses exact ℚ subtraction; two-way bridge one_step_bound_iff_abc."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "Let $C=(v_1,\\dots,v_m)$, $m\\ge 1$, be a uniquely decodable code over $X$ with $K_b(C)<1$, and let $M=\\max_i|v_i|$. Let $E_c$ be the number of $w\\in X^c$ for which $\\{C,w\\}$ is uniquely decodable. Then $E_c/b^c\\to 1$ as $c\\to\\infty$.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending",
+      "blind_theorem": "PrefixCodeProportion.lemma_density",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.tendsto_card_extending_iff",
+      "lean_statement_sha256": "c7cbec34e2503cd97939b6e6cc9aa71a25e46c5c4b25c37240ae6245f313267c",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact Filter.Tendsto to nhds 1 in ℝ; M = max_i |v_i| is unused in the conclusion and for c > M tuple extension agrees identically with {C, w}; two-way bridge tendsto_card_extending_iff."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "Let $1\\le j<b$ and $c\\ge 1$. A tuple $(x_1,\\dots,x_j,w)$ with $x_i\\in X$ and $w\\in X^c$ is uniquely decodable if and only if the $x_i$ are distinct and $w$ is not in $\\{x_1,\\dots,x_j\\}^c$. Hence \\begin{align*} |\\UD_b(1^j,c)|&=\\frac{b!}{(b-j)!}\\,(b^c-j^c),\\\\ |\\PR_b(1^j,c)|&=\\frac{b!}{(b-j)!}\\,b^c\\Big(1-\\frac{j}{b}\\Big). \\end{align*}",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words",
+      "blind_theorem": "PrefixCodeProportion.lemma_oneletter_ud_iff, PrefixCodeProportion.lemma_oneletter_ud_card, PrefixCodeProportion.lemma_oneletter_pr_card",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.one_letter_words_iff_parts",
+      "lean_statement_sha256": "4f62d780c505a26597eadf6cd1946ff781bc3313cdd76c8acee3b72368f00ab2",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact characterization of UD tuples and exact rational formulas for |UD_b(1^j, c)| and |PR_b(1^j, c)| under 1 ≤ j < b, 1 ≤ c (2 ≤ b redundant); two-way bridge one_letter_words_iff_parts."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "Let $b=2$ and write $F_n$ for the Fibonacci numbers, $F_1=F_2=1$. \\begin{enumerate}[label=(\\alph*),leftmargin=*,nosep] \\item $|\\UD_2(1,2)|=6$ and $|\\PR_2(1,2,c)|=2^c$ for $c\\ge 2$. \\item $|\\UD_2(1,2,c)|\\le 6(2^c-F_{c+1})$ for every $c\\ge 1$. \\item $|\\UD_2(1,2,3)|\\le 20$. \\end{enumerate}",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.binary_one_two",
+      "blind_theorem": "PrefixCodeProportion.lemma_binary_a_ud, PrefixCodeProportion.lemma_binary_a_pr, PrefixCodeProportion.lemma_binary_b, PrefixCodeProportion.lemma_binary_c",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.binary_one_two_iff_parts",
+      "lean_statement_sha256": "81f0908902aad75e9196d52f19aea6b96ef49d7be838173e7e6f430e0076edf2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binder-free conjunction covering parts (a), (b), (c); Mathlib Nat.fib satisfies F_1 = F_2 = 1; part (b) uses exact ℤ subtraction; two-way bridge binary_one_two_iff_parts."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "For every $b\\ge 2$ and every three-word profile $P$ with $K_b(P)<1$, $f_b(P)\\ge T(b)$, with equality if and only if $b=4$ and $P$ is $(1,1,1)$.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound",
+      "blind_theorem": "PrefixCodeProportion.lemma_lower",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.three_word_lower_bound_iff",
+      "lean_statement_sha256": "a96d9b301a270ee86092c9cd0a6c56e3b132470e301ca4762b9e261baefd4095",
+      "nonvacuous_witness": "FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Inlines T(2) = 1/24 and T(b) = (1 - 2/b)^2 for b ≥ 3 in ℚ and characterizes equality as b = 4 ∧ P = fun _ => 1; witnessed by three_word_lower_bound_nonvacuous; two-way bridge three_word_lower_bound_iff."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "informal_statement": "Lemma~\\ref{lem:oneletter} with $b=4$ and $j=3$ gives $|\\UD_4(1,1,1,d)|=24(4^d-3^d)$ and $|\\PR_4(1,1,1,d)|=6\\cdot 4^d$, so \\[ \\rho_4(1,1,1,d)=\\frac{1}{4\\,(1-(3/4)^d)}, \\] which decreases strictly to $1/4$; for example $\\rho_4(1,1,1,2)=\\val{rho4_d2}$ and $\\rho_4(1,1,1,3)=\\val{rho4_d3}$. On the other hand $f_4(1,1,c)>1/4$ for $c\\ge 2$ and $f_4(1,1,c)\\to 1/4$, while $\\rho_4(1,1,c,d)\\to f_4(1,1,c)$ as $d\\to\\infty$ by the proof of Theorem~\\ref{thm:12}. So both families approach the infimum and neither attains it.",
+      "lean_theorem": "FourWordPrefixCodeProportionOnEveryFinite.two_families_at_four",
+      "blind_theorem": "PrefixCodeProportion.sec_b4_two_families",
+      "equiv_bridge": "FourWordPrefixCodeProportionOnEveryFinite.SpecEquiv.two_families_at_four_iff",
+      "lean_statement_sha256": "740561f52214c000a388459626a295a7466f93d15a759434113512466260fa93",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binder-free 8-conjunct conjunction faithfully formalizing all 7 mathematical claims of sec:b4 (closed form 1/(4(1-(3/4)^d)) for d ≥ 1, strict decrease, limit 1/4, f_4(1,1,c) > 1/4 for c ≥ 2, f_4(1,1,c) → 1/4, rho_4(1,1,c,d) → f_4(1,1,c) as d → ∞, and strict non-attainment 1/4 < rho for both families). The intermediate counts 24(4^d - 3^d) and 6 * 4^d are the specialization of C12 (one_letter_words) at b = 4, j = 3, and the unexpanded \\val{...} macros are numeric examples of the closed form; SpecBlind independently made the exact same formalization choice and SpecEquiv.two_families_at_four_iff proves full two-way equivalence."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.kraft",
+      "justification": "Kernel Inv.inv at Rat in ∑ i, ((b : ℚ)⁻¹) ^ L i; every Spec theorem invoking kraft enforces 2 ≤ b (or concrete b ∈ {2, 3, 4}), so (b : ℚ) ≠ 0 and 0⁻¹ = 0 never triggers.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words",
+      "justification": "Exact rational divisions (b.factorial : ℚ) / ((b - j).factorial : ℚ) and (j : ℚ) / b; under 2 ≤ b and j < b, both denominators (b - j)! ≥ 1 and b ≥ 2 are strictly positive.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.one_step_bound",
+      "justification": "Kernel Inv.inv at Rat in ((b : ℚ) ^ c)⁻¹; under 2 ≤ b, (b : ℚ) ^ c ≥ 1 > 0 for every c : ℕ, so 0⁻¹ never triggers.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.rho",
+      "justification": "Exact rational division (prCount b m L : ℚ) / udCount b m L; at every evaluation point across all 15 theorems (via Admissible, kraft < 1, or K_4 ≤ 1 on Filter.atTop tails), udCount b m L > 0 so x / 0 = 0 never contaminates any claim.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending",
+      "justification": "Exact real division (Nat.card ... : ℝ) / (b : ℝ) ^ c; under 2 ≤ b, (b : ℝ) ^ c ≥ 1 > 0 for every c : ℕ.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound",
+      "justification": "Exact rational divisions 1 / 24 and 2 / (b : ℚ); constant denominator 24 > 0 and hypothesis 2 ≤ b gives (b : ℚ) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.two_families_at_four",
+      "justification": "Exact rational divisions 3 / 4, 1 / 4, 1 / (4 * (1 - (3 / 4 : ℚ) ^ d)) and real division 1 / 4; under 1 ≤ d, (3/4)^d ≤ 3/4 < 1 so 4 * (1 - (3/4)^d) ≥ 1 > 0, and constant denominator 4 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi_four",
+      "justification": "Exact real division 2 / (b : ℝ); hypothesis 3 ≤ b ensures (b : ℝ) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi_two_four",
+      "justification": "Exact real division 1 / 24 with constant nonzero denominator 24.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.T",
+      "justification": "Exact rational divisions 1 / 24 and 2 / (b : ℚ) in SpecBlind; invoked only in lemma_lower under 2 ≤ b, so denominators are strictly positive.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.kraftSum",
+      "justification": "Kernel Inv.inv at Rat in ((b : ℚ) ^ (L i : ℕ))⁻¹ in SpecBlind; invoked only under 2 ≤ b, so (b : ℚ) ^ (L i : ℕ) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.lemma_density",
+      "justification": "Exact real division (extCount C c : ℝ) / (b : ℝ) ^ (c : ℕ) in SpecBlind; hypothesis 2 ≤ b guarantees (b : ℝ) ^ (c : ℕ) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.lemma_oneletter_pr_card",
+      "justification": "Exact rational divisions (Nat.factorial b : ℚ) / (Nat.factorial (b - j) : ℚ) and (j : ℚ) / (b : ℚ) in SpecBlind; under 2 ≤ b and j < b, both denominators are strictly positive.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.lemma_oneletter_ud_card",
+      "justification": "Natural-number division Nat.factorial b / Nat.factorial (b - j) in SpecBlind; under 1 ≤ j < b, (b - j)! ≥ 1 divides b! exactly with remainder 0 (b! = (b - j)! * b.descFactorial j), bridged exactly to ℚ in SpecEquiv.one_letter_words_to_ud_card.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.lemma_onestep_a",
+      "justification": "Kernel Inv.inv at Rat in ((b : ℚ) ^ (c : ℕ))⁻¹ in SpecBlind; under 2 ≤ b, denominator is strictly positive.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.rho",
+      "justification": "Exact rational division (Set.ncard (PR b L) : ℚ) / (Set.ncard (UD b L) : ℚ) in SpecBlind; every theorem evaluation point guarantees UD b L is nonempty (finite, positive cardinality).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.sec_b4_two_families",
+      "justification": "Exact rational divisions 3 / 4, 1 / 4, 1 / (4 * (1 - (3 / 4 : ℚ) ^ (d : ℕ))) and real division 1 / 4 in SpecBlind; d : ℕ+ guarantees 4 * (1 - (3/4)^d) ≥ 1 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.theoremA_binary",
+      "justification": "Exact real division (1 : ℝ) / 24 in SpecBlind with constant nonzero denominator 24.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "PrefixCodeProportion.theoremA_large_alphabet",
+      "justification": "Exact real division (2 : ℝ) / (b : ℝ) in SpecBlind; hypothesis 3 ≤ b guarantees (b : ℝ) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.prCount",
+      "justification": "Nat.card on a subtype of Code b m L = (i : Fin m) → List.Vector (Fin b) (L i), which is finite for all b, m, L; the infinite-type 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending",
+      "justification": "Nat.card on a subtype of the finite type List.Vector (Fin b) c (cardinality b ^ c); the infinite-type 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.udCount",
+      "justification": "Nat.card on a subtype of the finite type Code b m L; the infinite-type 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi",
+      "justification": "InfSet.sInf on ℝ over admissible rho values; every rho ≥ 0 (bounded below by 0), and for all b ≥ 2, m ≥ 1 (every theorem domain) L = fun _ => m is admissible (nonempty), so the sInf 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi_succ",
+      "justification": "InfSet.sInf on ℝ over {slack * rho : kraft < 1}; under 2 ≤ b and 1 ≤ m, every element is ≥ 0 (bounded below) and L = fun _ => m + 1 witnesses kraft < 1 (nonempty), so the sInf 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.extCount",
+      "justification": "Set.ncard on a subset of the finite type Word b (c : ℕ) = Fin c → Fin b in SpecBlind; the infinite-set 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_binary_a_pr",
+      "justification": "Set.ncard on PR 2 ![1, 2, c], a subset of the finite type Code 2 ![1, 2, c] in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_binary_a_ud",
+      "justification": "Set.ncard on UD 2 ![1, 2], a subset of the finite type Code 2 ![1, 2] in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_binary_b",
+      "justification": "Set.ncard on UD 2 ![1, 2, c], a subset of the finite type Code 2 ![1, 2, c] in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_binary_c",
+      "justification": "Set.ncard on UD 2 ![1, 2, 3], a subset of the finite type Code 2 ![1, 2, 3] in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_oneletter_pr_card",
+      "justification": "Set.ncard on PR b (appendLength (onesProfile j) c), a subset of a finite Code type in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_oneletter_ud_card",
+      "justification": "Set.ncard on UD b (appendLength (onesProfile j) c), a subset of a finite Code type in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_onestep_a",
+      "justification": "Set.ncard on UD and PR subsets of finite Code types in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_onestep_c",
+      "justification": "Set.ncard on UD subsets of finite Code types in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.lemma_prcount",
+      "justification": "Set.ncard on PR subsets of finite Code types in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.rho",
+      "justification": "Set.ncard on PR and UD subsets of finite Code b L in SpecBlind; infinite-set fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.theoremB",
+      "justification": "InfSet.sInf on ℝ in SpecBlind; under 2 ≤ b and 1 ≤ m, the set is nonempty (L = fun _ => ⟨m + 1, ...⟩) and bounded below by 0, so the sInf 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "PrefixCodeProportion.xi",
+      "justification": "InfSet.sInf on ℝ in SpecBlind; bounded below by 0 and nonempty for all b ≥ 2, m ≥ 1 (every theorem domain), so the sInf 0 fallback never fires.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.binary_one_two",
+      "justification": "Static-only false positive (zero kernel HSub.hSub at Nat): 2 ^ c - (Nat.fib (c + 1) : ℤ) is exact signed subtraction in ℤ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words",
+      "justification": "Kernel HSub.hSub at Nat in (b - j).factorial (remaining subtractions are exact in ℚ); hypothesis j < b guarantees b - j ≥ 1, so natural-number subtraction never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.one_step_bound",
+      "justification": "Static-only false positive (zero kernel HSub.hSub at Nat): (b : ℚ) ^ c - 1 is exact subtraction in ℚ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.slack",
+      "justification": "Static-only false positive (zero kernel HSub.hSub at Nat): 1 - kraft b m L is exact signed subtraction in ℚ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound",
+      "justification": "Static-only false positive (zero kernel HSub.hSub at Nat): 1 - 2 / (b : ℚ) is exact subtraction in ℚ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.two_families_at_four",
+      "justification": "Static-only false positive (zero kernel HSub.hSub at Nat): 1 - (3 / 4 : ℚ) ^ d is exact subtraction in ℚ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi_four",
+      "justification": "Static-only false positive (zero kernel HSub.hSub at Nat): 1 - 2 / (b : ℝ) is exact subtraction in ℝ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.T",
+      "justification": "Static-only false positive in SpecBlind (zero kernel HSub.hSub at Nat): 1 - 2 / (b : ℚ) is exact subtraction in ℚ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.lemma_binary_b",
+      "justification": "Kernel HSub.hSub at Nat in 2 ^ (c : ℕ) - Nat.fib ((c : ℕ) + 1) in SpecBlind; Nat.fib (n + 1) ≤ 2 ^ n holds for all n : ℕ (proved in SpecEquiv.binary_one_two_to_b), so subtraction never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.lemma_oneletter_pr_card",
+      "justification": "Kernel HSub.hSub at Nat in Nat.factorial (b - j) in SpecBlind (1 - j/b is in ℚ); hypothesis j < b guarantees b - j ≥ 1, so subtraction never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.lemma_oneletter_ud_card",
+      "justification": "Kernel HSub.hSub at Nat in b - j and b ^ (c : ℕ) - j ^ (c : ℕ) in SpecBlind; hypothesis j < b guarantees b - j ≥ 1 and j ^ c ≤ b ^ c, so neither subtraction truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.lemma_onestep_c",
+      "justification": "Kernel HSub.hSub at Nat in b ^ (c : ℕ) - 1 in SpecBlind; hypotheses 2 ≤ b and c : ℕ+ guarantee b ^ c ≥ 2 ≥ 1, so subtraction never truncates.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.sec_b4_two_families",
+      "justification": "Static-only false positive in SpecBlind (zero kernel HSub.hSub at Nat): 1 - (3 / 4 : ℚ) ^ (d : ℕ) is exact subtraction in ℚ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.slack",
+      "justification": "Static-only false positive in SpecBlind (zero kernel HSub.hSub at Nat): 1 - kraftSum b L is exact signed subtraction in ℚ.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "PrefixCodeProportion.theoremA_large_alphabet",
+      "justification": "Static-only false positive in SpecBlind (zero kernel HSub.hSub at Nat): 1 - (2 : ℝ) / (b : ℝ) is exact subtraction in ℝ.",
+      "blocking": false
+    }
+  ],
+  "backtranslation": {
+    "path": "FourWordPrefixCodeProportionOnEveryFinite/backtranslation.json",
+    "sha256": "401ddc782c33f4883ace8cfb06652ed7fcd05d7cfb7f5ed9ad6a52403e84e88c",
+    "packet_sha256": "aa624a007320e1e7df6e98aa74d16bce96a3af031197ad3dad1bbe0ebc8e31e3",
+    "model": "gemini-4-neon-xhigh",
+    "family": "google",
+    "agreement": "exact"
+  }
+}

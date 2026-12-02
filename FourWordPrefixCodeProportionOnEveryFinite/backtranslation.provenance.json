@@ -1,0 +1,23 @@
+{
+ "family": "google",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh (in the model name)",
+ "mode": "locked (run_seat.sh -L), fresh session",
+ "sandbox_profile_sha256": "7de97adbfd003133ef42ebb91bb92f859ee235c1ac851c8aeda9eb2f8e8a57d6",
+ "brief_sha256": "2f7cad63647df2e449aa4a7985f9206f5d71a3f41afbe0d69831f1899ddf4248",
+ "session_id": "c3ee9807-0b65-40d8-99a8-67f65fd0110d",
+ "seat": "run_seat.sh -f gemini -m gemini-4-neon-xhigh -L, fresh session; folder holds fidelity-packet.json and brief.md only",
+ "spec_author_family": "anthropic",
+ "spec_lean_sha256": "2c0dd5bd0429c2b70da447a0965971108688f324f9cc1963a43824c875fa2877",
+ "packet_sha256": "aa624a007320e1e7df6e98aa74d16bce96a3af031197ad3dad1bbe0ebc8e31e3",
+ "packet_file_sha256": "ec2ef66b3367c269c22d444758483ba9cf852372aca92deb8b4262ea7ed254a6",
+ "backtranslation_sha256": "401ddc782c33f4883ace8cfb06652ed7fcd05d7cfb7f5ed9ad6a52403e84e88c",
+ "seat_log_sha256": "d760c444c6fc55049d0ced04bfb566123d20684b811e99580f74265cec32af8b",
+ "last_message_sha256": "a17846277516edd08e06146c7601483e6d76f6d634f58ef8f623d9edd7d84f2f",
+ "theorems_rendered": 15,
+ "definitions_rendered": 10,
+ "note": "Fresh locked Google Gemini seat rendering all 15 Spec.lean theorems and 10 definitions from fidelity-packet.json alone. Prior 14-theorem back-translation was session 72e71185-1a92-4d9c-8f95-aa2824e6fc00.",
+ "started": "2026-12-01T16:02:47-0700",
+ "finished": "2026-12-01T16:09:18-0700",
+ "exit": 0
+}

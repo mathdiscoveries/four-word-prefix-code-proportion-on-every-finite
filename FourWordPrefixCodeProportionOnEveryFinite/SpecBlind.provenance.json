@@ -1,0 +1,107 @@
+{
+ "model": "gemini-4-neon-xhigh",
+ "family": "google",
+ "role": "lean-spec-blind",
+ "effort": "xhigh (encoded in the model id)",
+ "turns": [
+  {
+   "turn": 1,
+   "mode": "unsandboxed, fresh session",
+   "session_id": "e5382e8c-e480-4e20-a493-8e9e0dc93922",
+   "started": "2026-11-30T21:40:32-0700",
+   "finished": "2026-11-30T21:49:24-0700",
+   "exit": 0,
+   "brief_sha256": "95af2996de2c6fa99aa2c3a420971e2966173c977a9bb5ca2989e7682d304963",
+   "theorem_md_sha256": "892dad6c37e54e061273181193f924762411db5816021ac647565e75ca8dc3b3",
+   "specblind_lean_sha256": "b4f5759dbe0e4608e77eef849461b197b41976cbcd533806e19eb3f52862a468",
+   "theorems": [
+    "PrefixCodeProportion.theoremA_binary",
+    "PrefixCodeProportion.theoremA_large_alphabet",
+    "PrefixCodeProportion.theoremA_nonattainment",
+    "PrefixCodeProportion.theoremB",
+    "PrefixCodeProportion.theoremB_lower_bound",
+    "PrefixCodeProportion.theoremB_density"
+   ]
+  },
+  {
+   "turn": 2,
+   "mode": "locked (run_seat.sh -L), fresh session, appended 8 paper lemmas to SpecBlind-v1.lean",
+   "session_id": "caedd002-7f71-4e7b-819c-5682bcbae135",
+   "started": "2026-12-01T08:21:25-0700",
+   "finished": "2026-12-01T08:34:17-0700",
+   "exit": 0,
+   "sandbox_profile_sha256": "b68ff707f61509962c5133c525aca36568e6c3c0ebcffc73a018d7347f3711eb",
+   "brief_sha256": "7ecfd23b3f46fb8197de13862584d9d67c3c1612227a02cb9e3a18c0a54a87e2",
+   "check_sh_sha256": "038eed8243a8dfcf6c1852aef0313c67b232addc986fea07296210815c4ea73e",
+   "lemmas_md_sha256": "a865eed3ba5349559a1094f9955a6251c35a429f9a038d1e68e6632c6878caec",
+   "specblind_v1_sha256": "b4f5759dbe0e4608e77eef849461b197b41976cbcd533806e19eb3f52862a468",
+   "specblind_lean_sha256": "7ca335f8433698b479aa8d8aa515817571b52dbdde0fc62eee6990c60b531d6c",
+   "seat_log_sha256": "4a63d3a2c13c1d03633b5281eee076abb4dd2e04e6327d496403dd43dac1b663",
+   "last_message_sha256": "c11272027acb0e6eb0996b46ff587c290176d69c2ff80db653fdd5d69a565d87",
+   "follow_up_messages_to_seat": 0,
+   "coordinator_edits": 0,
+   "theorems_added": [
+    "PrefixCodeProportion.lemma_basic_a",
+    "PrefixCodeProportion.lemma_basic_b",
+    "PrefixCodeProportion.lemma_prcount",
+    "PrefixCodeProportion.lemma_kraft",
+    "PrefixCodeProportion.lemma_onestep_a",
+    "PrefixCodeProportion.lemma_onestep_b",
+    "PrefixCodeProportion.lemma_onestep_c",
+    "PrefixCodeProportion.lemma_density",
+    "PrefixCodeProportion.lemma_oneletter_ud_iff",
+    "PrefixCodeProportion.lemma_oneletter_ud_card",
+    "PrefixCodeProportion.lemma_oneletter_pr_card",
+    "PrefixCodeProportion.lemma_binary_a_ud",
+    "PrefixCodeProportion.lemma_binary_a_pr",
+    "PrefixCodeProportion.lemma_binary_b",
+    "PrefixCodeProportion.lemma_binary_c",
+    "PrefixCodeProportion.lemma_lower"
+   ],
+   "elaboration": {
+    "seat_exit_code": 0,
+    "sorry_warnings": 22,
+    "errors": 0
+   },
+   "log_audit": {
+    "read_outside_seat": "9 Mathlib source files only under /Users/tyler/repos/ourotrix/.runs/mathlib-packages",
+    "sandbox": "macOS sandbox (-L) held seat to its folder plus mathlib-packages and .elan; 0 barred-host requests"
+   }
+  },
+  {
+   "turn": 3,
+   "mode": "locked (run_seat.sh -L), fresh session, appended sec:b4 two-families theorem to SpecBlind-v2.lean",
+   "session_id": "85f711a9-e9a2-4243-93ce-a54ec858f53f",
+   "started": "2026-12-01T14:56:14-0700",
+   "finished": "2026-12-01T15:02:45-0700",
+   "exit": 0,
+   "sandbox_profile_sha256": "6eb702377681edf34e40dc26c83be552e965e3b870e8fa7c5a1bcb0bbc605107",
+   "brief_sha256": "7418cc9f5208be61b319567e2028670cf8cf8d3287a63cba42453f648e8f419b",
+   "check_sh_sha256": "038eed8243a8dfcf6c1852aef0313c67b232addc986fea07296210815c4ea73e",
+   "sec_b4_md_sha256": "8c09e53c4db8fb5dce130d74805cd272a2f1e94ed912f6831dc9c8d27970c820",
+   "specblind_v2_sha256": "7ca335f8433698b479aa8d8aa515817571b52dbdde0fc62eee6990c60b531d6c",
+   "specblind_lean_sha256": "efbc2072e981e3fc1c45c4015cec9fa8b099e57263101b60e824038776e04bad",
+   "seat_log_sha256": "4ec60c62041c5f147686266088aeb3abe4507d698a01301f6e3f2ff95ccbae39",
+   "last_message_sha256": "db3828583c90c44688ee4ab8c622e6345cdb90a454f3411b2bbff867e056fa97",
+   "follow_up_messages_to_seat": 0,
+   "coordinator_edits": 0,
+   "theorems_added": [
+    "PrefixCodeProportion.sec_b4_two_families"
+   ],
+   "elaboration": {
+    "seat_exit_code": 0,
+    "sorry_warnings": 23,
+    "errors": 0
+   },
+   "log_audit": {
+    "read_outside_seat": "none directly; check.sh invoked Lean 4.35.0 against prebuilt Mathlib oleans",
+    "sandbox": "macOS sandbox (-L) held seat to its folder plus mathlib-packages and .elan; 0 barred-host requests"
+   }
+  }
+ ],
+ "session_id": "85f711a9-e9a2-4243-93ce-a54ec858f53f",
+ "specblind_lean_sha256": "efbc2072e981e3fc1c45c4015cec9fa8b099e57263101b60e824038776e04bad",
+ "notes": [
+  "Turn 1 wrote the 6 original theorems from theorem.md alone. Turn 2 (locked -L) preserved every line of SpecBlind-v1.lean verbatim and appended the 16 theorems covering the 8 Draft 1 paper lemmas from verbatim LaTeX excerpts alone, without seeing Spec.lean. Turn 3 (locked -L) preserved every line of SpecBlind-v2.lean verbatim and appended PrefixCodeProportion.sec_b4_two_families covering Draft 2 §6.5 (sec:b4) without seeing Spec.lean."
+ ]
+}

@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "kind": "ourotrix-fidelity-packet",
+  "spec_module": "FourWordPrefixCodeProportionOnEveryFinite.Spec",
+  "theorems": [
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.binary_one_two",
+      "statement": "(FourWordPrefixCodeProportionOnEveryFinite.udCount 2 2 ![1, 2] = 6 ∧ ∀ (c : ℕ), 2 ≤ c → FourWordPrefixCodeProportionOnEveryFinite.prCount 2 3 ![1, 2, c] = 2 ^ c) ∧ (∀ (c : ℕ), 1 ≤ c → ↑(FourWordPrefixCodeProportionOnEveryFinite.udCount 2 3 ![1, 2, c]) ≤ 6 * (2 ^ c - ↑(Nat.fib (c + 1)))) ∧ FourWordPrefixCodeProportionOnEveryFinite.udCount 2 3 ![1, 2, 3] ≤ 20",
+      "statement_sha256": "81f0908902aad75e9196d52f19aea6b96ef49d7be838173e7e6f430e0076edf2",
+      "statement_typed": "(FourWordPrefixCodeProportionOnEveryFinite.udCount 2 2 ![1, 2] = 6 ∧ ∀ (c : ℕ), 2 ≤ c → FourWordPrefixCodeProportionOnEveryFinite.prCount 2 3 ![1, 2, c] = 2 ^ c) ∧ (∀ (c : ℕ), 1 ≤ c → (↑(FourWordPrefixCodeProportionOnEveryFinite.udCount 2 3 ![1, 2, c]) : ℤ) ≤ 6 * (2 ^ c - (↑(Nat.fib (c + 1)) : ℤ))) ∧ FourWordPrefixCodeProportionOnEveryFinite.udCount 2 3 ![1, 2, 3] ≤ 20",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → ∀ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) → FourWordPrefixCodeProportionOnEveryFinite.kraft b m L < 1 → ∀ (ε : ℚ), 0 < ε → ∃ (c : ℕ), FourWordPrefixCodeProportionOnEveryFinite.Admissible b (m + 1) (Fin.snoc L c) ∧ FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) (Fin.snoc L c) < FourWordPrefixCodeProportionOnEveryFinite.slack b m L * FourWordPrefixCodeProportionOnEveryFinite.rho b m L + ε",
+      "statement_sha256": "f1eef2af290180490430fde2867a9ff85fe6719ab50aa4597610af13e1f36bdd"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.isUD_subtuple_and_of_isPrefixFree",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) → ∀ (w : FourWordPrefixCodeProportionOnEveryFinite.Code b m L), (FourWordPrefixCodeProportionOnEveryFinite.IsUD w → ∀ (k : ℕ) (f : Fin k → Fin m), StrictMono f → FourWordPrefixCodeProportionOnEveryFinite.IsUD fun (j : Fin k) => w (f j)) ∧ (FourWordPrefixCodeProportionOnEveryFinite.IsPrefixFree w → FourWordPrefixCodeProportionOnEveryFinite.IsUD w)",
+      "statement_sha256": "5768c6c49ec3a35a30fd4a5c75abafa3d00ccc94893dce31a5651a7cf625866f"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.kraft_mcmillan_tfae",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) → [∃ (w : FourWordPrefixCodeProportionOnEveryFinite.Code b m L), FourWordPrefixCodeProportionOnEveryFinite.IsUD w, ∃ (w : FourWordPrefixCodeProportionOnEveryFinite.Code b m L), FourWordPrefixCodeProportionOnEveryFinite.IsPrefixFree w, FourWordPrefixCodeProportionOnEveryFinite.kraft b m L ≤ 1].TFAE",
+      "statement_sha256": "152e81081a466356c4d5a0bded7852b41bba55ae439528f5a88e4b81a53fd96a"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words",
+      "statement": "∀ (b j c : ℕ), 2 ≤ b → 1 ≤ j → j < b → 1 ≤ c → (∀ (u : FourWordPrefixCodeProportionOnEveryFinite.Code b (j + 1) (Fin.snoc (fun (x : Fin j) => 1) c)), FourWordPrefixCodeProportionOnEveryFinite.IsUD u ↔ (Function.Injective fun (i : Fin j) => (u i.castSucc).toList) ∧ ¬∀ a ∈ (u (Fin.last j)).toList, ∃ (i : Fin j), (u i.castSucc).toList = [a]) ∧ ↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b (j + 1) (Fin.snoc (fun (x : Fin j) => 1) c)) = ↑b.factorial / ↑(b - j).factorial * (↑b ^ c - ↑j ^ c) ∧ ↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b (j + 1) (Fin.snoc (fun (x : Fin j) => 1) c)) = ↑b.factorial / ↑(b - j).factorial * ↑b ^ c * (1 - ↑j / ↑b)",
+      "statement_sha256": "4f62d780c505a26597eadf6cd1946ff781bc3313cdd76c8acee3b72368f00ab2",
+      "statement_typed": "∀ (b j c : ℕ), 2 ≤ b → 1 ≤ j → j < b → 1 ≤ c → (∀ (u : FourWordPrefixCodeProportionOnEveryFinite.Code b (j + 1) (Fin.snoc (fun (x : Fin j) => 1) c)), FourWordPrefixCodeProportionOnEveryFinite.IsUD u ↔ (Function.Injective fun (i : Fin j) => (u i.castSucc).toList) ∧ ¬∀ a ∈ (u (Fin.last j)).toList, ∃ (i : Fin j), (u i.castSucc).toList = [a]) ∧ (↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b (j + 1) (Fin.snoc (fun (x : Fin j) => 1) c)) : ℚ) = (↑b.factorial : ℚ) / (↑(b - j).factorial : ℚ) * ((↑b : ℚ) ^ c - (↑j : ℚ) ^ c) ∧ (↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b (j + 1) (Fin.snoc (fun (x : Fin j) => 1) c)) : ℚ) = (↑b.factorial : ℚ) / (↑(b - j).factorial : ℚ) * (↑b : ℚ) ^ c * (1 - (↑j : ℚ) / (↑b : ℚ))",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.one_step_bound",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (P : Fin m → ℕ), (∀ (i : Fin m), 0 < P i) → ∀ (c : ℕ), (∀ (i : Fin m), P i ≤ c) → FourWordPrefixCodeProportionOnEveryFinite.Admissible b (m + 1) (Fin.snoc P c) → ((↑b ^ c)⁻¹ ≤ FourWordPrefixCodeProportionOnEveryFinite.slack b m P ∧ 0 < (↑b ^ c)⁻¹ ∧ FourWordPrefixCodeProportionOnEveryFinite.udCount b (m + 1) (Fin.snoc P c) ≤ b ^ c * FourWordPrefixCodeProportionOnEveryFinite.udCount b m P ∧ ↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b (m + 1) (Fin.snoc P c)) = ↑b ^ c * FourWordPrefixCodeProportionOnEveryFinite.slack b m P * ↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b m P)) ∧ (FourWordPrefixCodeProportionOnEveryFinite.slack b m P * FourWordPrefixCodeProportionOnEveryFinite.rho b m P ≤ FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) (Fin.snoc P c) ∧ (FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) (Fin.snoc P c) = FourWordPrefixCodeProportionOnEveryFinite.slack b m P * FourWordPrefixCodeProportionOnEveryFinite.rho b m P ↔ ∀ (v : FourWordPrefixCodeProportionOnEveryFinite.Code b m P), FourWordPrefixCodeProportionOnEveryFinite.IsUD v → ∀ (w : List.Vector (Fin b) c) (u : FourWordPrefixCodeProportionOnEveryFinite.Code b (m + 1) (Fin.snoc P c)), (∀ (i : Fin m), (u i.castSucc).toList = (v i).toList) → (u (Fin.last m)).toList = w.toList → FourWordPrefixCodeProportionOnEveryFinite.IsUD u)) ∧ ((∃ (i : Fin m), P i = 1) → ↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b (m + 1) (Fin.snoc P c)) ≤ (↑b ^ c - 1) * ↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b m P) ∧ FourWordPrefixCodeProportionOnEveryFinite.slack b m P * FourWordPrefixCodeProportionOnEveryFinite.rho b m P < FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) (Fin.snoc P c))",
+      "statement_sha256": "b28b6fc95acddf78707b2cfabd41145481fb1932dfb53badfa06c9b8b98f3320",
+      "statement_typed": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (P : Fin m → ℕ), (∀ (i : Fin m), 0 < P i) → ∀ (c : ℕ), (∀ (i : Fin m), P i ≤ c) → FourWordPrefixCodeProportionOnEveryFinite.Admissible b (m + 1) (Fin.snoc P c) → (((↑b : ℚ) ^ c)⁻¹ ≤ FourWordPrefixCodeProportionOnEveryFinite.slack b m P ∧ 0 < ((↑b : ℚ) ^ c)⁻¹ ∧ FourWordPrefixCodeProportionOnEveryFinite.udCount b (m + 1) (Fin.snoc P c) ≤ b ^ c * FourWordPrefixCodeProportionOnEveryFinite.udCount b m P ∧ (↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b (m + 1) (Fin.snoc P c)) : ℚ) = (↑b : ℚ) ^ c * FourWordPrefixCodeProportionOnEveryFinite.slack b m P * (↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b m P) : ℚ)) ∧ (FourWordPrefixCodeProportionOnEveryFinite.slack b m P * FourWordPrefixCodeProportionOnEveryFinite.rho b m P ≤ FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) (Fin.snoc P c) ∧ (FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) (Fin.snoc P c) = FourWordPrefixCodeProportionOnEveryFinite.slack b m P * FourWordPrefixCodeProportionOnEveryFinite.rho b m P ↔ ∀ (v : FourWordPrefixCodeProportionOnEveryFinite.Code b m P), FourWordPrefixCodeProportionOnEveryFinite.IsUD v → ∀ (w : List.Vector (Fin b) c) (u : FourWordPrefixCodeProportionOnEveryFinite.Code b (m + 1) (Fin.snoc P c)), (∀ (i : Fin m), (u i.castSucc).toList = (v i).toList) → (u (Fin.last m)).toList = w.toList → FourWordPrefixCodeProportionOnEveryFinite.IsUD u)) ∧ ((∃ (i : Fin m), P i = 1) → (↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b (m + 1) (Fin.snoc P c)) : ℚ) ≤ ((↑b : ℚ) ^ c - 1) * (↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b m P) : ℚ) ∧ FourWordPrefixCodeProportionOnEveryFinite.slack b m P * FourWordPrefixCodeProportionOnEveryFinite.rho b m P < FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) (Fin.snoc P c))",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.prCount_snoc",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (P : Fin m → ℕ), (∀ (i : Fin m), 0 < P i) → ∀ (c : ℕ), (∀ (i : Fin m), P i ≤ c) → ↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b (m + 1) (Fin.snoc P c)) = ↑b ^ c * FourWordPrefixCodeProportionOnEveryFinite.slack b m P * ↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b m P)",
+      "statement_sha256": "a2a66d21f8b99eb564411a9cfab7a316660fe3fc34fea41f4a40f68802b78353",
+      "statement_typed": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (P : Fin m → ℕ), (∀ (i : Fin m), 0 < P i) → ∀ (c : ℕ), (∀ (i : Fin m), P i ≤ c) → (↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b (m + 1) (Fin.snoc P c)) : ℚ) = (↑b : ℚ) ^ c * FourWordPrefixCodeProportionOnEveryFinite.slack b m P * (↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b m P) : ℚ)",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.slack_mul_rho_le",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → ∀ (L' : Fin (m + 1) → ℕ), FourWordPrefixCodeProportionOnEveryFinite.Admissible b (m + 1) L' → ∃ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) ∧ FourWordPrefixCodeProportionOnEveryFinite.kraft b m L < 1 ∧ FourWordPrefixCodeProportionOnEveryFinite.slack b m L * FourWordPrefixCodeProportionOnEveryFinite.rho b m L ≤ FourWordPrefixCodeProportionOnEveryFinite.rho b (m + 1) L'",
+      "statement_sha256": "becccf9b1985895a1f019ffdf5b5be287b9c791ee1c5d312833f26b9b492bd4c"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) → ∀ (C : FourWordPrefixCodeProportionOnEveryFinite.Code b m L), FourWordPrefixCodeProportionOnEveryFinite.IsUD C → FourWordPrefixCodeProportionOnEveryFinite.kraft b m L < 1 → Filter.Tendsto (fun (c : ℕ) => ↑(Nat.card { w : List.Vector (Fin b) c // ∃ (u : FourWordPrefixCodeProportionOnEveryFinite.Code b (m + 1) (Fin.snoc L c)), (∀ (i : Fin m), (u i.castSucc).toList = (C i).toList) ∧ (u (Fin.last m)).toList = w.toList ∧ FourWordPrefixCodeProportionOnEveryFinite.IsUD u }) / ↑b ^ c) Filter.atTop (nhds 1)",
+      "statement_sha256": "c7cbec34e2503cd97939b6e6cc9aa71a25e46c5c4b25c37240ae6245f313267c",
+      "statement_typed": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → ∀ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) → ∀ (C : FourWordPrefixCodeProportionOnEveryFinite.Code b m L), FourWordPrefixCodeProportionOnEveryFinite.IsUD C → FourWordPrefixCodeProportionOnEveryFinite.kraft b m L < 1 → Filter.Tendsto (fun (c : ℕ) => (↑(Nat.card { w : List.Vector (Fin b) c // ∃ (u : FourWordPrefixCodeProportionOnEveryFinite.Code b (m + 1) (Fin.snoc L c)), (∀ (i : Fin m), (u i.castSucc).toList = (C i).toList) ∧ (u (Fin.last m)).toList = w.toList ∧ FourWordPrefixCodeProportionOnEveryFinite.IsUD u }) : ℝ) / (↑b : ℝ) ^ c) Filter.atTop (nhds 1)",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound",
+      "statement": "∀ (b : ℕ), 2 ≤ b → ∀ (P : Fin 3 → ℕ), (∀ (i : Fin 3), 0 < P i) → FourWordPrefixCodeProportionOnEveryFinite.kraft b 3 P < 1 → (if b = 2 then 1 / 24 else (1 - 2 / ↑b) ^ 2) ≤ FourWordPrefixCodeProportionOnEveryFinite.slack b 3 P * FourWordPrefixCodeProportionOnEveryFinite.rho b 3 P ∧ ((FourWordPrefixCodeProportionOnEveryFinite.slack b 3 P * FourWordPrefixCodeProportionOnEveryFinite.rho b 3 P = if b = 2 then 1 / 24 else (1 - 2 / ↑b) ^ 2) ↔ b = 4 ∧ P = fun (x : Fin 3) => 1)",
+      "statement_sha256": "a96d9b301a270ee86092c9cd0a6c56e3b132470e301ca4762b9e261baefd4095",
+      "statement_typed": "∀ (b : ℕ), 2 ≤ b → ∀ (P : Fin 3 → ℕ), (∀ (i : Fin 3), 0 < P i) → FourWordPrefixCodeProportionOnEveryFinite.kraft b 3 P < 1 → (if b = 2 then 1 / 24 else (1 - 2 / (↑b : ℚ)) ^ 2) ≤ FourWordPrefixCodeProportionOnEveryFinite.slack b 3 P * FourWordPrefixCodeProportionOnEveryFinite.rho b 3 P ∧ ((FourWordPrefixCodeProportionOnEveryFinite.slack b 3 P * FourWordPrefixCodeProportionOnEveryFinite.rho b 3 P = if b = 2 then 1 / 24 else (1 - 2 / (↑b : ℚ)) ^ 2) ↔ b = 4 ∧ P = fun (x : Fin 3) => 1)",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.two_families_at_four",
+      "statement": "(∀ (d : ℕ), 1 ≤ d → FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d] = 1 / (4 * (1 - (3 / 4) ^ d))) ∧ (∀ (d₁ d₂ : ℕ), 1 ≤ d₁ → d₁ < d₂ → FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d₂] < FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d₁]) ∧ Filter.Tendsto (fun (d : ℕ) => ↑(FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d])) Filter.atTop (nhds (1 / 4)) ∧ (∀ (c : ℕ), 2 ≤ c → 1 / 4 < FourWordPrefixCodeProportionOnEveryFinite.slack 4 3 ![1, 1, c] * FourWordPrefixCodeProportionOnEveryFinite.rho 4 3 ![1, 1, c]) ∧ Filter.Tendsto (fun (c : ℕ) => ↑(FourWordPrefixCodeProportionOnEveryFinite.slack 4 3 ![1, 1, c] * FourWordPrefixCodeProportionOnEveryFinite.rho 4 3 ![1, 1, c])) Filter.atTop (nhds (1 / 4)) ∧ (∀ (c : ℕ), 2 ≤ c → Filter.Tendsto (fun (d : ℕ) => ↑(FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, c, d])) Filter.atTop (nhds ↑(FourWordPrefixCodeProportionOnEveryFinite.slack 4 3 ![1, 1, c] * FourWordPrefixCodeProportionOnEveryFinite.rho 4 3 ![1, 1, c]))) ∧ (∀ (d : ℕ), 1 ≤ d → 1 / 4 < FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d]) ∧ ∀ (c d : ℕ), 2 ≤ c → 1 ≤ d → 1 / 4 < FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, c, d]",
+      "statement_sha256": "740561f52214c000a388459626a295a7466f93d15a759434113512466260fa93",
+      "statement_typed": "(∀ (d : ℕ), 1 ≤ d → FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d] = 1 / (4 * (1 - (3 / 4) ^ d))) ∧ (∀ (d₁ d₂ : ℕ), 1 ≤ d₁ → d₁ < d₂ → FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d₂] < FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d₁]) ∧ Filter.Tendsto (fun (d : ℕ) => (↑(FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d]) : ℝ)) Filter.atTop (nhds (1 / 4)) ∧ (∀ (c : ℕ), 2 ≤ c → 1 / 4 < FourWordPrefixCodeProportionOnEveryFinite.slack 4 3 ![1, 1, c] * FourWordPrefixCodeProportionOnEveryFinite.rho 4 3 ![1, 1, c]) ∧ Filter.Tendsto (fun (c : ℕ) => (↑(FourWordPrefixCodeProportionOnEveryFinite.slack 4 3 ![1, 1, c] * FourWordPrefixCodeProportionOnEveryFinite.rho 4 3 ![1, 1, c]) : ℝ)) Filter.atTop (nhds (1 / 4)) ∧ (∀ (c : ℕ), 2 ≤ c → Filter.Tendsto (fun (d : ℕ) => (↑(FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, c, d]) : ℝ)) Filter.atTop (nhds (↑(FourWordPrefixCodeProportionOnEveryFinite.slack 4 3 ![1, 1, c] * FourWordPrefixCodeProportionOnEveryFinite.rho 4 3 ![1, 1, c]) : ℝ))) ∧ (∀ (d : ℕ), 1 ≤ d → 1 / 4 < FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, 1, d]) ∧ ∀ (c d : ℕ), 2 ≤ c → 1 ≤ d → 1 / 4 < FourWordPrefixCodeProportionOnEveryFinite.rho 4 4 ![1, 1, c, d]",
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.xi_four",
+      "statement": "∀ (b : ℕ), 3 ≤ b → FourWordPrefixCodeProportionOnEveryFinite.xi b 4 = (1 - 2 / ↑b) ^ 2",
+      "statement_sha256": "b46802420303652f75629707535e96c643023a4bda5a5b62730850e4cb596bf6",
+      "statement_typed": "∀ (b : ℕ), 3 ≤ b → FourWordPrefixCodeProportionOnEveryFinite.xi b 4 = (1 - 2 / (↑b : ℝ)) ^ 2",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho",
+      "statement": "∀ (b : ℕ), 2 ≤ b → ∀ (L : Fin 4 → ℕ), FourWordPrefixCodeProportionOnEveryFinite.Admissible b 4 L → FourWordPrefixCodeProportionOnEveryFinite.xi b 4 < ↑(FourWordPrefixCodeProportionOnEveryFinite.rho b 4 L)",
+      "statement_sha256": "afa8d2fe3bf7ace6c46449c428f5779c09a1a8775a2e3e381d1f3c2ecc602675",
+      "statement_typed": "∀ (b : ℕ), 2 ≤ b → ∀ (L : Fin 4 → ℕ), FourWordPrefixCodeProportionOnEveryFinite.Admissible b 4 L → FourWordPrefixCodeProportionOnEveryFinite.xi b 4 < (↑(FourWordPrefixCodeProportionOnEveryFinite.rho b 4 L) : ℝ)",
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.xi_succ",
+      "statement": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → FourWordPrefixCodeProportionOnEveryFinite.xi b (m + 1) = sInf {r : ℝ | ∃ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) ∧ FourWordPrefixCodeProportionOnEveryFinite.kraft b m L < 1 ∧ r = ↑(FourWordPrefixCodeProportionOnEveryFinite.slack b m L) * ↑(FourWordPrefixCodeProportionOnEveryFinite.rho b m L)}",
+      "statement_sha256": "f46d864c3297a21dd169d16683b63a64461f85872427b1e48a6071699b6b571b",
+      "statement_typed": "∀ (b m : ℕ), 2 ≤ b → 1 ≤ m → FourWordPrefixCodeProportionOnEveryFinite.xi b (m + 1) = sInf {r : ℝ | ∃ (L : Fin m → ℕ), (∀ (i : Fin m), 0 < L i) ∧ FourWordPrefixCodeProportionOnEveryFinite.kraft b m L < 1 ∧ r = (↑(FourWordPrefixCodeProportionOnEveryFinite.slack b m L) : ℝ) * (↑(FourWordPrefixCodeProportionOnEveryFinite.rho b m L) : ℝ)}",
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.xi_two_four",
+      "statement": "FourWordPrefixCodeProportionOnEveryFinite.xi 2 4 = 1 / 24",
+      "statement_sha256": "67584c2320f582b6a83c0e9f3b099fb1ba3c89c8fb49b38d2a558059768ca2cc"
+    }
+  ],
+  "definitions": [
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.Admissible",
+      "kind": "def",
+      "type": "ℕ → (m : ℕ) → (Fin m → ℕ) → Prop",
+      "value": "fun (b m : ℕ) (L : Fin m → ℕ) => (∀ (i : Fin m), 0 < L i) ∧ 0 < FourWordPrefixCodeProportionOnEveryFinite.udCount b m L"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.Code",
+      "kind": "def",
+      "type": "ℕ → (m : ℕ) → (Fin m → ℕ) → Type",
+      "value": "fun (b m : ℕ) (L : Fin m → ℕ) => (i : Fin m) → List.Vector (Fin b) (L i)"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.IsPrefixFree",
+      "kind": "def",
+      "type": "{b m : ℕ} → {L : Fin m → ℕ} → FourWordPrefixCodeProportionOnEveryFinite.Code b m L → Prop",
+      "value": "fun {b m : ℕ} {L : Fin m → ℕ} (w : FourWordPrefixCodeProportionOnEveryFinite.Code b m L) =>\n  ∀ (i j : Fin m), i ≠ j → ¬(w i).toList <+: (w j).toList"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.IsUD",
+      "kind": "def",
+      "type": "{b m : ℕ} → {L : Fin m → ℕ} → FourWordPrefixCodeProportionOnEveryFinite.Code b m L → Prop",
+      "value": "fun {b m : ℕ} {L : Fin m → ℕ} (w : FourWordPrefixCodeProportionOnEveryFinite.Code b m L) =>\n  ∀ (s t : List (Fin m)),\n    (List.map (fun (i : Fin m) => (w i).toList) s).flatten = (List.map (fun (i : Fin m) => (w i).toList) t).flatten →\n      s = t"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.kraft",
+      "kind": "def",
+      "type": "ℕ → (m : ℕ) → (Fin m → ℕ) → ℚ",
+      "value": "fun (b m : ℕ) (L : Fin m → ℕ) => ∑ i : Fin m, (↑b)⁻¹ ^ L i",
+      "value_typed": "fun (b m : ℕ) (L : Fin m → ℕ) => ∑ i : Fin m, (↑b : ℚ)⁻¹ ^ L i",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.prCount",
+      "kind": "def",
+      "type": "ℕ → (m : ℕ) → (Fin m → ℕ) → ℕ",
+      "value": "fun (b m : ℕ) (L : Fin m → ℕ) =>\n  Nat.card\n    { w : FourWordPrefixCodeProportionOnEveryFinite.Code b m L //\n      FourWordPrefixCodeProportionOnEveryFinite.IsPrefixFree w }"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.rho",
+      "kind": "def",
+      "type": "ℕ → (m : ℕ) → (Fin m → ℕ) → ℚ",
+      "value": "fun (b m : ℕ) (L : Fin m → ℕ) =>\n  ↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b m L) /\n    ↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b m L)",
+      "value_typed": "fun (b m : ℕ) (L : Fin m → ℕ) =>\n  (↑(FourWordPrefixCodeProportionOnEveryFinite.prCount b m L) : ℚ) /\n    (↑(FourWordPrefixCodeProportionOnEveryFinite.udCount b m L) : ℚ)",
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ]
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.slack",
+      "kind": "def",
+      "type": "ℕ → (m : ℕ) → (Fin m → ℕ) → ℚ",
+      "value": "fun (b m : ℕ) (L : Fin m → ℕ) => 1 - FourWordPrefixCodeProportionOnEveryFinite.kraft b m L"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.udCount",
+      "kind": "def",
+      "type": "ℕ → (m : ℕ) → (Fin m → ℕ) → ℕ",
+      "value": "fun (b m : ℕ) (L : Fin m → ℕ) =>\n  Nat.card\n    { w : FourWordPrefixCodeProportionOnEveryFinite.Code b m L // FourWordPrefixCodeProportionOnEveryFinite.IsUD w }"
+    },
+    {
+      "name": "FourWordPrefixCodeProportionOnEveryFinite.xi",
+      "kind": "def",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b m : ℕ) =>\n  sInf\n    {r : ℝ |\n      ∃ (L : Fin m → ℕ),\n        FourWordPrefixCodeProportionOnEveryFinite.Admissible b m L ∧\n          r = ↑(FourWordPrefixCodeProportionOnEveryFinite.rho b m L)}",
+      "value_typed": "fun (b m : ℕ) =>\n  sInf\n    {r : ℝ |\n      ∃ (L : Fin m → ℕ),\n        FourWordPrefixCodeProportionOnEveryFinite.Admissible b m L ∧\n          r = (↑(FourWordPrefixCodeProportionOnEveryFinite.rho b m L) : ℝ)}",
+      "cast_targets": [
+        "Rat.cast : ℚ → ℝ"
+      ]
+    }
+  ],
+  "footguns": [
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.kraft",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words",
+      "details": [
+        "HSub.hSub at Nat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.one_step_bound",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Rat"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.prCount",
+      "details": [
+        "Nat.card"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.rho",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending",
+      "details": [
+        "Nat.card"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.two_families_at_four",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.udCount",
+      "details": [
+        "Nat.card"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi",
+      "details": [
+        "InfSet.sInf"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi_four",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi_succ",
+      "details": [
+        "InfSet.sInf"
+      ]
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FourWordPrefixCodeProportionOnEveryFinite.xi_two_four",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ]
+    }
+  ]
+}

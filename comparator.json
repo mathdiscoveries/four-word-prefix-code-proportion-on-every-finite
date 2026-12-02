@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FourWordPrefixCodeProportionOnEveryFinite.xi_two_four",
+    "FourWordPrefixCodeProportionOnEveryFinite.xi_four",
+    "FourWordPrefixCodeProportionOnEveryFinite.xi_four_lt_rho",
+    "FourWordPrefixCodeProportionOnEveryFinite.xi_succ",
+    "FourWordPrefixCodeProportionOnEveryFinite.slack_mul_rho_le",
+    "FourWordPrefixCodeProportionOnEveryFinite.exists_rho_snoc_lt",
+    "FourWordPrefixCodeProportionOnEveryFinite.isUD_subtuple_and_of_isPrefixFree",
+    "FourWordPrefixCodeProportionOnEveryFinite.prCount_snoc",
+    "FourWordPrefixCodeProportionOnEveryFinite.kraft_mcmillan_tfae",
+    "FourWordPrefixCodeProportionOnEveryFinite.one_step_bound",
+    "FourWordPrefixCodeProportionOnEveryFinite.tendsto_card_extending",
+    "FourWordPrefixCodeProportionOnEveryFinite.one_letter_words",
+    "FourWordPrefixCodeProportionOnEveryFinite.binary_one_two",
+    "FourWordPrefixCodeProportionOnEveryFinite.three_word_lower_bound",
+    "FourWordPrefixCodeProportionOnEveryFinite.two_families_at_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

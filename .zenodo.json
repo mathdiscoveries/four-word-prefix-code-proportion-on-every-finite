@@ -1,0 +1,31 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Four-word prefix-code proportion on every finite alphabet",
+  "description": "Lean 4 + Mathlib formalization of the four-word prefix-code proportion on every finite alphabet (15 of 15 claims exact in pure-kernel Lean 4; zero sorry, zero native_decide, standard axioms only). AI-assisted proof and Lean 4 formalization. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics",
+    "prefix codes",
+    "uniquely decodable codes",
+    "coding theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+}

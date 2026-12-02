@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Four-word prefix-code proportion on every finite alphabet"
+  description: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Companion paper and verification archive: https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite."
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["94A45", "68R15"]
+
+sources:
+  - title: "Four-word prefix-code proportion on every finite alphabet"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite"
+    type: paper
+    location: "https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "15 of 15 claims exact in pure-kernel Lean 4 + Mathlib (zero sorry, zero native_decide, standard axioms only): Theorem A (four-word infimum and non-attainment), Theorem B (longest-word reduction, finitary lower bound, and density), eight supporting lemmas (lem:basic through prop:lower), and the two extremal four-letter families."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via FourWordPrefixCodeProportionOnEveryFinite/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "FourWordPrefixCodeProportionOnEveryFinite"
+  theorems:
+    - name: "xi_two_four"
+      informal: "Theorem A (1)."
+    - name: "xi_four"
+      informal: "Theorem A (2)."
+    - name: "xi_four_lt_rho"
+      informal: "Theorem A (3): no admissible four-word profile attains the infimum."
+    - name: "xi_succ"
+      informal: "Theorem B: the longest-word reduction."
+    - name: "slack_mul_rho_le"
+      informal: "Theorem B (i): the finitary lower bound (drop a longest length)."
+    - name: "exists_rho_snoc_lt"
+      informal: "Theorem B (ii): density."
+    - name: "isUD_subtuple_and_of_isPrefixFree"
+      informal: "Lemma lem:basic (sub-tuples and prefix codes)."
+    - name: "prCount_snoc"
+      informal: "Lemma lem:prcount (prefix extensions)."
+    - name: "kraft_mcmillan_tfae"
+      informal: "Lemma lem:kraft (Kraft and McMillan)."
+    - name: "one_step_bound"
+      informal: "Lemma lem:onestep (one-step bound)."
+    - name: "tendsto_card_extending"
+      informal: "Lemma lem:density (density of extending words)."
+    - name: "one_letter_words"
+      informal: "Lemma lem:oneletter (one-letter words and one long word)."
+    - name: "binary_one_two"
+      informal: "Lemma lem:binary (binary profile (1, 2, c))."
+    - name: "three_word_lower_bound"
+      informal: "Proposition prop:lower (three-word lower bound)."
+    - name: "two_families_at_four"
+      informal: "Section sec:b4 (the two extremal families at four letters)."

@@ -1,0 +1,99 @@
+{
+ "role": "lean-auditor-blind",
+ "turns": [
+  {
+   "turn": 1,
+   "mode": "locked (run_seat.sh -L), fresh session",
+   "family": "google",
+   "model": "gemini-4-neon-xhigh",
+   "session_id": "f58c624b-809f-4f35-adf0-500d9e38e131",
+   "date": "2026-12-01",
+   "note": "original six-theorem audit, filed with the first deposit (seat folder in lean-factory-apprentice-3's run root); see audits/2026-12-01-six-theorems"
+  },
+  {
+   "turn": 2,
+   "mode": "locked (run_seat.sh -L), FRESH session, rebind only; no Phase 1 reading lock (nothing regraded)",
+   "family": "google",
+   "model": "gemini-4-neon-xhigh",
+   "session_id": "d846dbc3-fe2e-4b97-be53-71255b8ebc14",
+   "started": "2026-12-01T04:59:22-0700",
+   "finished": "2026-12-01T05:15:22-0700",
+   "brief": "audits/2026-12-01-rebind/rebind-brief.md",
+   "brief_sha256": "cc3a3f82e6bffbb16fd0c1b1767a8520ad9097da0bd9c442349523ae1ef3661c",
+   "inputs": "7 files, INPUT.sha256 all OK (audits/2026-12-01-rebind/input-check.txt)",
+   "purpose": "s3_lean_harden hygiene: Verify.lean imports Sanity and prints its 38 theorems (receipt and Verify now count the 5 non-vacuity witnesses); root module imports Sanity (Verify lint requires imports inside the root closure)",
+   "regraded": "nothing; coordinator diff of fidelity.json: only pinned_commit, sources_sha256 and the new scope.rebind_2026_12_01 key changed",
+   "rebound": {
+    "pinned_commit": "103fe81",
+    "sources_sha256": "e26defe2247bbf7628180802494226b271d0ad1d2e536eb64f31487635edfebb"
+   },
+   "result": "REBOUND; verdict stays PASS, 0 blocking reds, 6 of 6 exact"
+  },
+  {
+   "turn": 3,
+   "mode": "locked (run_seat.sh -L), FRESH unanchored session with Phase 1 first-reading lock",
+   "family": "google",
+   "model": "gemini-4-neon-xhigh",
+   "session_id": "2525b201-a413-46e2-840f-658923ed27cd",
+   "date": "2026-12-01",
+   "started": "2026-12-01T09:40:48-0700",
+   "finished": "2026-12-01T09:55:00-0700",
+   "brief": "audits/2026-12-01-eight-lemmas/brief.md",
+   "brief_sha256": "38511ea7c90eebcb1bd2469584d2ee80d55f74b0171f4e9c39305dde0ab65eae",
+   "inputs": "51 files (old fidelity.json/audit.md/receipt.json excluded for unanchored full re-audit), INPUT.sha256 all OK (audits/2026-12-01-eight-lemmas/input-check.txt)",
+   "purpose": "s3_lean_harden 8-lemma hardening: full blind statement-fidelity audit of all 14 Spec theorems (C1-C4 main, C5-C6 Theorem B split, C7-C14 Draft 1 lemmas lem:basic through prop:lower), SpecBlind (22 theorems), SpecEquiv two-way bridges, backtranslation.json, Sanity (12 non-vacuity witnesses + 2 binder-free theorems), and all 46 static+Spec-packet footgun sign-offs",
+   "first_reading_sha256": "2da24190e1357fa43206059bba3f29f8564285e9fcc8e82c66ed25bae11d0bcf",
+   "audited": {
+    "pinned_commit": "0ac8162",
+    "sources_sha256": "dd0097d885705c05e8d5ea1d7f070fe001e5d822666243f549473b3bc223a78d",
+    "packet_sha256": "23d2a931432eb81c978ab27d124fcb7e6826278bee944112e1439f09b2dabac6"
+   },
+   "result": "PASS, 0 blocking reds, main claims 4 of 4 exact in Lean, all claims 14 of 14 exact in Lean, 46 of 46 static+Spec-packet footgun sign-offs non-blocking"
+  },
+  {
+   "turn": 4,
+   "mode": "locked (run_seat.sh -L), FRESH session, addendum for 2 kernel-surfaced SpecBlind Inv.inv footguns",
+   "family": "google",
+   "model": "gemini-4-neon-xhigh",
+   "session_id": "cfb1f98c-91fe-4661-ac9d-8f46fac571f8",
+   "date": "2026-12-01",
+   "started": "2026-12-01T10:14:42-0700",
+   "finished": "2026-12-01T10:20:34-0700",
+   "sandbox_profile_sha256": "ba835d03f7f0927e11fb66e68b7e7b061695e8b44f94bb00e179b8ed2d9e95c7",
+   "brief": "audits/2026-12-01-eight-lemmas-footguns/brief.md",
+   "brief_sha256": "bee696ebddea4a916c0083d4861ae9ae5886cc83f62e67209e5d6aa47bc6f6b5",
+   "inputs": "8 files, INPUT.sha256 all OK (audits/2026-12-01-eight-lemmas-footguns/input-check.txt)",
+   "purpose": "evaluate 2 kernel-surfaced SpecBlind.lean Inv.inv at Rat footguns (PrefixCodeProportion.kraftSum, PrefixCodeProportion.lemma_onestep_a) reported by GCP kernel run sgcp-it01h-check-f-1201-165933 (kernel_fidelity ok=True, sources_sha256 unchanged)",
+   "regraded": "nothing; all 14 claim grades and first_reading_sha256 unchanged; added 2 justified non-blocking footgun_signoffs (48/48 total)",
+   "audited": {
+    "pinned_commit": "0ac8162",
+    "sources_sha256": "dd0097d885705c05e8d5ea1d7f070fe001e5d822666243f549473b3bc223a78d",
+    "packet_sha256": "23d2a931432eb81c978ab27d124fcb7e6826278bee944112e1439f09b2dabac6"
+   },
+   "result": "PASS, 0 blocking reds, main claims 4 of 4 exact in Lean, all claims 14 of 14 exact in Lean, 48 of 48 static+kernel footgun sign-offs non-blocking"
+  },
+  {
+   "turn": 5,
+   "mode": "locked (run_seat.sh -L), FRESH unanchored session with Phase 1 first-reading lock",
+   "family": "google",
+   "model": "gemini-4-neon-xhigh",
+   "session_id": "cfef5581-cac1-4760-89c7-912708d9450b",
+   "date": "2026-12-01",
+   "started": "2026-12-01T16:11:01-0700",
+   "finished": "2026-12-01T16:22:24-0700",
+   "sandbox_profile_sha256": "7ec8916f122406ab6080f172eb09ca40d0cfde4a6d605c203bc463b4fdf91689",
+   "brief_sha256": "b7a93588a0ad08a35041c35944281e27056e0037ce888f02e8cf0388d882f288",
+   "inputs": "52 files (old fidelity.json/audit.md/receipt.json excluded for unanchored full re-audit), INPUT.sha256 all OK (audits/2026-12-01-two-families/input-check.txt)",
+   "purpose": "s3_lean_harden C15 hardening: full blind statement-fidelity audit of all 15 Spec theorems (C1-C4 and C15 main, C5-C6 Theorem B split, C7-C14 paper lemmas lem:basic through prop:lower), SpecBlind (23 theorems), SpecEquiv two-way bridges (including two_families_at_four_iff), backtranslation.json (15 theorems + 10 definitions), Sanity (12 non-vacuity witnesses + 3 binder-free theorems), and all 52 static+kernel footgun sign-offs",
+   "first_reading_sha256": "92d183d3ace76e8596f5682c0f25348dd1bf41f2e9be7428d3a8feaa1b5a24fe",
+   "audited": {
+    "pinned_commit": "21b3909",
+    "sources_sha256": "9062deff4f52803e1284693b3d712cd8c0e749bee65d536f84cbc16c10f2a093",
+    "packet_sha256": "aa624a007320e1e7df6e98aa74d16bce96a3af031197ad3dad1bbe0ebc8e31e3"
+   },
+   "result": "PASS, 0 blocking reds, main claims 5 of 5 exact in Lean, all claims 15 of 15 exact in Lean, 52 of 52 static+kernel footgun sign-offs non-blocking"
+  }
+ ],
+ "fidelity_json_sha256": "43a8ae52b489eb680c70f697171af458d6fdc180a80e714ca1bbf0ac174a82c8",
+ "audit_md_sha256": "374e61eccf0a6522ab351803b18b400ffb9b63fdf297aa39be74dd2f028dbfd8"
+}
