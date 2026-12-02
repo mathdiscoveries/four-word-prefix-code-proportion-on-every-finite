@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Four-word prefix-code proportion on every finite alphabet"
-  description: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Companion paper and verification archive: https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite."
+  description: "For an alphabet of b >= 2 letters and an ordered list L of word lengths, let rho_b(L) be the number of prefix codes with length list L divided by the number of uniquely decodable codes with that list, codes being ordered tuples of words. Woryna determined the infimum xi_{b,m} of rho_b(L) over lists of m lengths for m = 2 and m = 3. We prove xi_{2,4} = 1/24, xi_{b,4} = (1 - 2/b)^2 for every b >= 3, and that for every b >= 2 no list of four lengths attains xi_{b,4}. Both values rest on a reduction valid for every m >= 1: xi_{b,m+1} is the infimum of (1 - K) rho_b(L) over m-length lists L with Kraft sum K < 1. At b = 4, at least two families approach the infimum. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
