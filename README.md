@@ -15,8 +15,8 @@ lake build
 
 ## Prior Work and Antecedents
 
-- **A. Woryna**, *"On the set of uniquely decodable codes with a given sequence of code word lengths"* (`https://arxiv.org/abs/1608.08381`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). arXiv pp. 1--2: codes as ordered sequences, UD and prefix definitions (ordered-tuple convention of the...
-- **A. Woryna**, *"On the proportion of prefix codes in the set of three-element codes"* (`https://arxiv.org/abs/2005.00301`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4 and Corollary 1 (arXiv p. 3): xi_{n,3} = alpha_n, never attained (alpha_n = 1 - 2/n for n >= 3...
+- **A. Woryna**, *"On the set of uniquely decodable codes with a given sequence of code word lengths"* ([arXiv:1608.08381](https://arxiv.org/abs/1608.08381), [arXiv:1804.02531](https://arxiv.org/abs/1804.02531), [doi:10.1016/j.dam.2018.02.026](https://doi.org/10.1016/j.dam.2018.02.026)) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). arXiv pp. 1--2: codes as ordered sequences, UD and prefix definitions (ordered-tuple convention of the paper). ArXiv p. 2: Kraft--McMillan equivalence statement. , arXiv p. 6: formula. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026. Preprint: https://arxiv.org/abs/1804.02531 (arXiv:1804.02531).
+- **A. Woryna**, *"On the proportion of prefix codes in the set of three-element codes"* ([arXiv:2005.00301](https://arxiv.org/abs/2005.00301)) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4 and Corollary 1 (arXiv p. 3): xi_{n,3} = alpha_n, never attained (alpha_n = 1 - 2/n for n >= 3, alpha_2 = 1/6). Theorem 5 (p. 3): lim_{c} rho_n(1,1,c) = (n-2)/n for n > 2; Theorem 6.
 
 ## Provenance and Review Status
 

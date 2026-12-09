@@ -32,7 +32,7 @@ sources:
     location: "Discrete Math. 340 (2017), no. 2, 51--57"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). arXiv pp. 1--2: codes as ordered sequences, UD and prefix definitions (ordered-tuple convention of the paper). ArXiv p. 2: Kraft--McMillan equivalence statement. , arXiv p. 6: formula. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). arXiv pp. 1--2: codes as ordered sequences, UD and prefix definitions (ordered-tuple convention of the paper). ArXiv p. 2: Kraft--McMillan equivalence statement. , arXiv p. 6: formula. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026. Preprint: https://arxiv.org/abs/1804.02531 (arXiv:1804.02531)."
   - title: "On the proportion of prefix codes in the set of three-element codes"
     authors:
       - "A. Woryna"
@@ -42,6 +42,7 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4 and Corollary 1 (arXiv p. 3): xi_{n,3} = alpha_n, never attained (alpha_n = 1 - 2/n for n >= 3, alpha_2 = 1/6). Theorem 5 (p. 3): lim_{c} rho_n(1,1,c) = (n-2)/n for n > 2; Theorem 6."
+
 
 related_formalizations: []
 
@@ -107,3 +108,5 @@ alignment:
       informal: "Proposition prop:lower (three-word lower bound)."
     - name: "two_families_at_four"
       informal: "Section sec:b4 (the two extremal families at four letters)."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to A. Woryna and cited authors in sources."
