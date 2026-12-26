@@ -211,87 +211,87 @@
       "ok": true
     },
     {
-      "detail": "6 vs 6",
+      "detail": "(6, 6) vs (6, 6)",
       "name": "onel_2_3_1",
       "ok": true
     },
     {
-      "detail": "30 vs 30",
+      "detail": "(30, 18) vs (30, 18)",
       "name": "onel_2_3_2",
       "ok": true
     },
     {
-      "detail": "114 vs 114",
+      "detail": "(114, 54) vs (114, 54)",
       "name": "onel_2_3_3",
       "ok": true
     },
     {
-      "detail": "390 vs 390",
+      "detail": "(390, 162) vs (390, 162)",
       "name": "onel_2_3_4",
       "ok": true
     },
     {
-      "detail": "1266 vs 1266",
+      "detail": "(1266, 486) vs (1266, 486)",
       "name": "onel_2_3_5",
       "ok": true
     },
     {
-      "detail": "24 vs 24",
+      "detail": "(24, 24) vs (24, 24)",
       "name": "onel_2_4_1",
       "ok": true
     },
     {
-      "detail": "144 vs 144",
+      "detail": "(144, 96) vs (144, 96)",
       "name": "onel_2_4_2",
       "ok": true
     },
     {
-      "detail": "672 vs 672",
+      "detail": "(672, 384) vs (672, 384)",
       "name": "onel_2_4_3",
       "ok": true
     },
     {
-      "detail": "2880 vs 2880",
+      "detail": "(2880, 1536) vs (2880, 1536)",
       "name": "onel_2_4_4",
       "ok": true
     },
     {
-      "detail": "60 vs 60",
+      "detail": "(60, 60) vs (60, 60)",
       "name": "onel_2_5_1",
       "ok": true
     },
     {
-      "detail": "420 vs 420",
+      "detail": "(420, 300) vs (420, 300)",
       "name": "onel_2_5_2",
       "ok": true
     },
     {
-      "detail": "2340 vs 2340",
+      "detail": "(2340, 1500) vs (2340, 1500)",
       "name": "onel_2_5_3",
       "ok": true
     },
     {
-      "detail": "24 vs 24",
+      "detail": "(24, 24) vs (24, 24)",
       "name": "onel_3_4_1",
       "ok": true
     },
     {
-      "detail": "168 vs 168",
+      "detail": "(168, 96) vs (168, 96)",
       "name": "onel_3_4_2",
       "ok": true
     },
     {
-      "detail": "888 vs 888",
+      "detail": "(888, 384) vs (888, 384)",
       "name": "onel_3_4_3",
       "ok": true
     },
     {
-      "detail": "120 vs 120",
+      "detail": "(120, 120) vs (120, 120)",
       "name": "onel_3_5_1",
       "ok": true
     },
     {
-      "detail": "960 vs 960",
+      "detail": "(960, 600) vs (960, 600)",
       "name": "onel_3_5_2",
       "ok": true
     },
@@ -13993,7 +13993,7 @@
     "one_letter_cases": {
       "auxiliary": false,
       "key": "one_letter_cases",
-      "note": "brute-force checks of the one-letter count (Lemma 13)",
+      "note": "brute-force checks of both one-letter counts (Lemma 13)",
       "ratio": null,
       "raw": "17",
       "tex": "17",

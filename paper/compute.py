@@ -1,4 +1,4 @@
-"""Exact checks behind every computed number in the Draft 3 manuscript.
+"""Exact checks behind every computed number in the manuscript.
 
 Hermetic: standard library only, exact integer and rational arithmetic, and no
 read of any manuscript source. Each check below is a finite cross-check of a
@@ -188,18 +188,19 @@ def two_profile_counts(e):
 
 
 def one_letter_counts(e):
-    """j distinct letters and one word of length c: q!/(q-j)! (q^c - j^c)."""
+    """Both counts of Lemma 13, for j letters and one word of length c."""
     cases = 0
     grid = [(j, q, c) for j, q, top in ((2, 3, 5), (2, 4, 4), (2, 5, 3),
                                         (3, 4, 3), (3, 5, 2))
             for c in range(1, top + 1)]
     for j, q, c in grid:
-        ud, _ = counts(q, (1,) * j + (c,))
-        want = factorial(q) // factorial(q - j) * (q**c - j**c)
-        e.check(f'onel_{j}_{q}_{c}', ud == want, f'{ud} vs {want}')
+        got = counts(q, (1,) * j + (c,))
+        letters = factorial(q) // factorial(q - j)
+        want = (letters * (q**c - j**c), letters * (q - j) * q**(c - 1))
+        e.check(f'onel_{j}_{q}_{c}', got == want, f'{got} vs {want}')
         cases += 1
     e.emit('one_letter_cases', cases,
-           note='brute-force checks of the one-letter count (Lemma 13)')
+           note='brute-force checks of both one-letter counts (Lemma 13)')
     ud4 = [counts(4, (1, 1, 1, d))[0] for d in (1, 2, 3)]
     e.check('ud4_111d', ud4 == [24 * (4**d - 3**d) for d in (1, 2, 3)],
             str(ud4))
