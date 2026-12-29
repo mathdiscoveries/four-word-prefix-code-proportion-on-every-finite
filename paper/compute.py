@@ -1,8 +1,10 @@
-"""Exact checks behind every computed number in the manuscript.
+"""Numerical examples, finite cross-checks and Tables 1 and 3.
 
-Hermetic: standard library only, exact integer and rational arithmetic, and no
-read of any manuscript source. Each check below is a finite cross-check of a
-statement that the manuscript proves by hand; none of them replaces a proof.
+The figure scripts and Lean checks supply the plots and verification counts.
+This program uses the standard library and exact integer and rational
+arithmetic without reading the manuscript. It compares finite examples with
+results proved here and formulas cited from Woryna, and tests inequalities
+on finite ranges. None of these checks replaces a proof.
 
 Conventions follow Woryna (arXiv:1804.02531): a code with length profile
 L = (l_1, ..., l_m) is an ORDERED tuple of words with |w_i| = l_i; a tuple with
@@ -56,7 +58,7 @@ LETTERS = '0123456789'
 
 
 def words(q, n):
-    """All words of length n over the alphabet {0, ..., q-1}."""
+    """For 2 <= q <= 10 and n >= 0, list length-n words on the first q digits."""
     return [''.join(w) for w in product(LETTERS[:q], repeat=n)]
 
 
@@ -94,7 +96,10 @@ def kraft(q, profile):
 
 
 def counts(q, profile):
-    """Brute-force (|UD_q(L)|, |PR_q(L)|) over all ordered tuples."""
+    """Count (|UD_q(L)|, |PR_q(L)|) over ordered tuples for 2 <= q <= 10.
+
+    The profile L consists of positive lengths.
+    """
     ud = pr = 0
     for code in product(*(words(q, a) for a in profile)):
         if is_prefix_free(code):
