@@ -25,7 +25,7 @@ variable {b : ℕ}
 
 /-! ### `lem:density` -/
 
-/-- `{C, w}` is uniquely decodable exactly when `w` extends `C`. -/
+/-- `(C, w)` is uniquely decodable exactly when `w` extends `C`. -/
 theorem extends_iff_injective {m : ℕ} {L : Fin m → ℕ} (C : Code b m L) {c : ℕ}
     (w : List.Vector (Fin b) c) :
     (∃ u : Code b (m + 1) (Fin.snoc (α := fun _ => ℕ) L c),

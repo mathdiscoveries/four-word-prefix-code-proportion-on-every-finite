@@ -12,7 +12,7 @@ set_option autoImplicit false
 /-! Theorem B, the longest-word reduction, on the core definitions. The
 infimum steps follow the list reduction lemmas;
 Lemma 1 and the density limit (Lemma 2, Corollary 2.1) use
-`rho_cons_ge` and `eventually_rho_cons_le`. -/
+`ρ_cons_ge` and `eventually_ρ_cons_le`. -/
 
 @[expose] public section
 
@@ -171,7 +171,7 @@ theorem xi_succ_eq (hb : 2 ≤ b) {m : ℕ} (hm : 1 ≤ m) :
   · refine le_xi_succ_of hb fun l hl hp _ hK => ?_
     exact csInf_le hbdd ⟨l, hl, hp, hK, rfl⟩
 
-/-- Theorem B (i): drop a longest length. -/
+/-- Theorem B (i): existential finitary lower bound; the proof constructs the witness `L` by sorting `L'` and deleting a longest entry. -/
 theorem exists_slack_mul_rho_le (hb : 2 ≤ b) (m : ℕ) (L' : Fin (m + 1) → ℕ)
     (hL' : Admissible b (m + 1) L') : ∃ L : Fin m → ℕ, (∀ i, 0 < L i) ∧
       kraft b m L < 1 ∧ slack b m L * rho b m L ≤ rho b (m + 1) L' := by

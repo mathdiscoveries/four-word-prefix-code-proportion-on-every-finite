@@ -9,7 +9,9 @@ public import FourWordPrefixCodeProportionOnEveryFinite.Woryna.Count
 
 set_option autoImplicit false
 
-/-! The limit in Corollary 2.1: almost every long word extends `c`. -/
+/-! The limit in Corollary 2.1 says that almost every long word extends a fixed
+finite uniquely decodable tuple `c` of nonempty words over a finite alphabet of
+size at least two when the Kraft sum is below one. -/
 
 @[expose] public section
 

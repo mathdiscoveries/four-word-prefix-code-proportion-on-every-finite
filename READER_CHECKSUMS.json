@@ -1,0 +1,658 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "Challenge.lean",
+      "source_sha256": "38768dd7b20bbdc0196223b443997746321a298d76593b822e29f9276274cedf",
+      "source_lines": 205,
+      "reader_sha256": "38768dd7b20bbdc0196223b443997746321a298d76593b822e29f9276274cedf",
+      "reader_lines": 205,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ef7683145d741490b4e17c4b50753974be3f8ee79705bd5d934530d3545664f0",
+      "dossier_code_sha256": "ee6a13b7bb5f30325e505309a209a3e38734655f5722b9fb6616b8ece46a418b",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "mod_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Bridge.lean",
+      "source_sha256": "c9a99acda710c30690176606a7d54228c75439e0c0da2b2e62928b1f193af514",
+      "source_lines": 158,
+      "reader_sha256": "c9a99acda710c30690176606a7d54228c75439e0c0da2b2e62928b1f193af514",
+      "reader_lines": 158,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c4a4353c5aa61981cb51cc951629976b1179242973fc34ad95584b5a5c176610",
+      "dossier_code_sha256": "196c6e188b5551de6343dc01dc3efb8b24741d99d21f05b4f5d167f1b1b18a69",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Defs.lean",
+      "source_sha256": "07cc47ac788a79e1f01da897ce23c17e5c98cd1808e30c609431ffcb2ab38b53",
+      "source_lines": 54,
+      "reader_sha256": "07cc47ac788a79e1f01da897ce23c17e5c98cd1808e30c609431ffcb2ab38b53",
+      "reader_lines": 54,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e8d0328c6e8d4b14754c9c2dbb8b4ef247718c58f90b3ccf88562a900f3a2c82",
+      "dossier_code_sha256": "f07177a41fc37ff15ac1bb6acddb411a8c6a85adaccbfb605bf3e115e8b3fb53",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Density.lean",
+      "source_sha256": "b315d142f60dad372c9c4ac746e220da87da2f2af7b4a66f3e0583b2f644d3c0",
+      "source_lines": 266,
+      "reader_sha256": "b315d142f60dad372c9c4ac746e220da87da2f2af7b4a66f3e0583b2f644d3c0",
+      "reader_lines": 266,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6c3a99f633cb5d6556503a244c7ff1f628464dcf82545b2c76632f9053984582",
+      "dossier_code_sha256": "bd359cef982e50f585c2a1b432fd3b65ff24512d838d5396f6b5c3bbe4998da2",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "mod_doc"
+        ],
+        [
+          171,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "6c3a99f633cb5d6556503a244c7ff1f628464dcf82545b2c76632f9053984582",
+        "330256f8a91b83395446c32103b545335fd01458074272197acaa164b6a2022a"
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Four.lean",
+      "source_sha256": "d7866c1f615d7452f32aa0e7e59fbfe0babc5c0a5e00e5d4ca26c64ef3674d04",
+      "source_lines": 544,
+      "reader_sha256": "d7866c1f615d7452f32aa0e7e59fbfe0babc5c0a5e00e5d4ca26c64ef3674d04",
+      "reader_lines": 544,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d05d5a161bc119ce2d5d57378a91f8ba7dccca5146fd3af049dd6b433bb31fe3",
+      "dossier_code_sha256": "fbca4864fab2d14c9f757d17a2eaf8157a0c559f56fcf510314c7890e01d30df",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "mod_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "mod_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "mod_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "mod_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "d05d5a161bc119ce2d5d57378a91f8ba7dccca5146fd3af049dd6b433bb31fe3",
+        "b7c81e13d132d2c8a3c5d75dc3cdadc0b2fddef7c46c592f3cb3df8d261c0042"
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Main.lean",
+      "source_sha256": "812b230ff30bb68bb654a05b776a2e37c683b2816df411bb095300b1e5227ae9",
+      "source_lines": 50,
+      "reader_sha256": "812b230ff30bb68bb654a05b776a2e37c683b2816df411bb095300b1e5227ae9",
+      "reader_lines": 50,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "067ef4756e9ace96ac7bd62997f0adf5ce97cd4f29b1de4bdfff93a525abf5c8",
+      "dossier_code_sha256": "78d7bb0f316137cba8d36fa1085f31e2aab8c8434eb7ebe947511f629466cfe9",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "067ef4756e9ace96ac7bd62997f0adf5ce97cd4f29b1de4bdfff93a525abf5c8",
+        "15a6331db13ab5665d77b070fbfbce31653b9bf8a4f7c01d5fbce4d5d1f45da3"
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/OneStep.lean",
+      "source_sha256": "d1f0f6a4b6ae25054a379b6700ee51e595278be8f9b643db7957ddbdbf9a4c1b",
+      "source_lines": 375,
+      "reader_sha256": "d1f0f6a4b6ae25054a379b6700ee51e595278be8f9b643db7957ddbdbf9a4c1b",
+      "reader_lines": 375,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "42acda057a9f8d37ee3ccf9f9cd34fa5aa616e9b67cbec1336701c0f133ae42f",
+      "dossier_code_sha256": "3bedfd1e0cf2f21beba0918b574f1f4dba98ab382a57d65c447817fb46ad7dae",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "mod_doc"
+        ],
+        [
+          71,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          111,
+          false,
+          "mod_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Reduction.lean",
+      "source_sha256": "320d8939f8a4927a152481ec3dcbfa51d6cf27c62b36446ba940e97ab35cc056",
+      "source_lines": 242,
+      "reader_sha256": "320d8939f8a4927a152481ec3dcbfa51d6cf27c62b36446ba940e97ab35cc056",
+      "reader_lines": 242,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b14e1c92fd18d0b38c255c16cace1a4256986cdafca55a134f0d60fe51d9a027",
+      "dossier_code_sha256": "f929dabbe34e3f94954940bb6c5c6aa9eacf11d9bf953339a3050a77efcbb8f3",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "b14e1c92fd18d0b38c255c16cace1a4256986cdafca55a134f0d60fe51d9a027",
+        "d32721fcf238fda177df8723d39d81bcfecc3317c0ebce8e7c657bd4dd2913bf",
+        "7228d9f3f42c69f9f58311388c12ede4554bdbd082481b0cb5c998382ed1d609"
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Verify.lean",
+      "source_sha256": "ef8ce50cfe75579a15af05f4e83bf6d076f22357a6a61cdced362ada37c6bebc",
+      "source_lines": 280,
+      "reader_sha256": "ef8ce50cfe75579a15af05f4e83bf6d076f22357a6a61cdced362ada37c6bebc",
+      "reader_lines": 280,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7e2de3b449aaeb8f75f73e933c7a755f32b71bbc8cbef79c2ccb40bfad4429e4",
+      "dossier_code_sha256": "904265ca478a1b5ed2168de57044d587bc6b38d3a2c492a1e853e9fe9f5035bc",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          214,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Woryna/Finite.lean",
+      "source_sha256": "c00c75840139060d809f6d80497db163944d0cfe0e77ca3d4bd0bbbcd12dd73f",
+      "source_lines": 192,
+      "reader_sha256": "c00c75840139060d809f6d80497db163944d0cfe0e77ca3d4bd0bbbcd12dd73f",
+      "reader_lines": 192,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b7ebe175f1c9d58cabdfee16eb45e2ee76d4c9b89777085ff45c248a6a90d2da",
+      "dossier_code_sha256": "db9e6bab501d6bab2ecdf1830abf0cd8188d54e076bfba42fdf2e5bc3860fa22",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/Woryna/Limit.lean",
+      "source_sha256": "aaaf6c7e25776db7ffd5f86ee74660ab4cb32e5565c1f4dc9e3451aaf9033e12",
+      "source_lines": 102,
+      "reader_sha256": "aaaf6c7e25776db7ffd5f86ee74660ab4cb32e5565c1f4dc9e3451aaf9033e12",
+      "reader_lines": 102,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "30e2a5cfe8e84f94c9b02055ab10d9bda3324ed757d3f85e35806f280b756607",
+      "dossier_code_sha256": "010717368ee6bb9686aa990e4661df1a5c39c598e4567b88847357d29d2a9c1a",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/fidelity-packet.json",
+      "source_sha256": "ec2ef66b3367c269c22d444758483ba9cf852372aca92deb8b4262ea7ed254a6",
+      "source_lines": 313,
+      "reader_sha256": "86f7bbc815eb1ee76b21845fae97fb67eb4bde05591eb32528e9aebbd910604c",
+      "reader_lines": 312,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/fidelity.json",
+      "source_sha256": "cc66fcfdcfb2a941d9e1226432d72092f86ffe98bae7d5bc721fdd68503248e8",
+      "source_lines": 564,
+      "reader_sha256": "c802a9596fddae5062ffe87b65028e401b928adfb0c661334967ce864c22bc2e",
+      "reader_lines": 379,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "FourWordPrefixCodeProportionOnEveryFinite/receipt.json",
+      "source_sha256": "caf26a0113e01973e6ee60912ffa968ed4f548391dbed0511966530062d94a61",
+      "source_lines": 4547,
+      "reader_sha256": "e0c57bcddeb2347c526a84245d3eaa4063815b57c4deafc695e96053d426c1d2",
+      "reader_lines": 2224,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "f33915dcbe89f17153e63abae04fd95aa5ec7ddb0f8fa64d8ccb41c60db1dcac",
+      "source_lines": 30,
+      "reader_sha256": "21b2852c058623104a5697a00aa45c899389e9beedd65e9415a72240b4cef625",
+      "reader_lines": 32,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "8eefdb93950c8f04fb1d9d6a01ed7b0d9e473cb21dd7f1c7a9bcc6364e6a3165",
+      "source_lines": 166,
+      "reader_sha256": "5c66cf78174aa62ec72b7c52fbfd2eea33460eb96efacfc25b74fa307f9e34ae",
+      "reader_lines": 163,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "8c675171fdf53c58af28dbef941e430b28fec733412a44f6d169e39cea91ac6c",
+      "source_lines": 117,
+      "reader_sha256": "5f13135b415bbe13e6ca52fd6ab316b249df558094565efe3a2bc03cb10870b8",
+      "reader_lines": 117,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

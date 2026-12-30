@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Four-word prefix-code proportion on every finite alphabet"
-  description: "For an alphabet of b >= 2 letters and an ordered list L of word lengths, let rho_b(L) be the number of prefix codes with length list L divided by the number of uniquely decodable codes with that list, codes being ordered tuples of words. Woryna determined the infimum xi_{b,m} of rho_b(L) over lists of m lengths for m = 2 and m = 3. We prove xi_{2,4} = 1/24, xi_{b,4} = (1 - 2/b)^2 for every b >= 3, and that for every b >= 2 no list of four lengths attains xi_{b,4}. Both values rest on a reduction valid for every m >= 1: xi_{b,m+1} is the infimum of (1 - K) rho_b(L) over m-length lists L with Kraft sum K < 1. At b = 4, at least two families approach the infimum. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite"
+  description: "For an alphabet of b >= 2 letters and an ordered list L of positive word lengths admitting at least one uniquely decodable code (an admissible profile), let rho_b(L) be the number of prefix codes with length list L divided by the number of uniquely decodable codes with that list, codes being ordered tuples of words. Woryna determined the infimum xi_{b,m} of rho_b(L) over admissible profiles of m positive lengths for m = 2 and m = 3. We prove xi_{2,4} = 1/24, xi_{b,4} = (1 - 2/b)^2 for every b >= 3, and that for every b >= 2 no admissible four-word profile attains xi_{b,4}. Both values rest on a reduction valid for every m >= 1: xi_{b,m+1} is the infimum of (1 - K) rho_b(L) over positive m-length lists L with Kraft sum K < 1. At b = 4, at least two families approach the infimum. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/four-word-prefix-code-proportion-on-every-finite"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -29,19 +29,28 @@ sources:
       - "A. Woryna"
     id: "https://arxiv.org/abs/1608.08381"
     type: paper
-    location: "Discrete Math. 340 (2017), no. 2, 51--57"
-    relationship: background
+    location: "Discrete Math. 340 (2017), no. 2, 51--57; https://doi.org/10.1016/j.disc.2016.08.013"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). arXiv pp. 1--2: codes as ordered sequences, UD and prefix definitions (ordered-tuple convention of the paper). ArXiv p. 2: Kraft--McMillan equivalence statement. , arXiv p. 6: formula. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026. Preprint: https://arxiv.org/abs/1804.02531 (arXiv:1804.02531)."
+    note: "C12 (Lemma 13, one_letter_words) adapts Section 3.2 (arXiv:1608.08381, p. 6): it is the case a = 1 of the characterization and of the two exact counts given there for profiles (a,...,a,b) with a | b, and its proof also uses the Sardinas-Patterson suffix sets. The paper also supplies the convention of codes as ordered sequences and the definitions of uniquely decodable and prefix codes (pp. 1--2), and quotes the Kraft-McMillan equivalence (p. 2)."
+  - title: "On the ratio of prefix codes to all uniquely decodable codes with a given length distribution"
+    authors:
+      - "A. Woryna"
+    id: "https://doi.org/10.1016/j.dam.2018.02.026"
+    type: paper
+    location: "Discrete Appl. Math. 244 (2018), 205--213 (arXiv:1804.02531)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "C15 (Proposition 16, two_families_at_four) adapts Formulas (11)--(12) and the proof of Theorem 4 (arXiv:1804.02531, p. 12): parts (1) and (3), the value of rho_4(1,1,1,d) and its limit 1/4, are the case n = m = 4, a = 1 of the ratio computed there. The other parts are not taken from that theorem. Theorem 4 also gives xi_{4,4} <= 1/4, the upper half of C2 (Theorem 2, xi_four) at b = 4, which this package proves from the profile (1,1) instead. The paper also introduces the infimum xi_{b,m}, determines xi_{b,2} = 1 - 1/b (Corollary 5) and leaves the exact value for m >= 3 open (p. 5)."
   - title: "On the proportion of prefix codes in the set of three-element codes"
     authors:
       - "A. Woryna"
     id: "https://arxiv.org/abs/2005.00301"
     type: paper
-    location: "Discrete Math. 343 (2020), no. 8, 111939"
-    relationship: background
+    location: "Discrete Math. 343 (2020), no. 8, 111939; https://doi.org/10.1016/j.disc.2020.111939"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Theorem 4 and Corollary 1 (arXiv p. 3): xi_{n,3} = alpha_n, never attained (alpha_n = 1 - 2/n for n >= 3, alpha_2 = 1/6). Theorem 5 (p. 3): lim_{c} rho_n(1,1,c) = (n-2)/n for n > 2; Theorem 6."
+    note: "C10 (Lemma 9, one_step_bound) adapts the step from two to three words in the proof of Theorem 4 (arXiv:2005.00301, p. 5, inequality (3) and the strict form for a one-letter word) and extends it to every m >= 1. The case j = 2 of the uniquely decodable count in C12 (Lemma 13, one_letter_words) is Proposition 2 (p. 4). C13 (Lemma 14, binary_one_two) states |PR_2(1,2,c)| = 2^c for c >= 2, also on p. 11, and proves by an argument of its own upper bounds for |UD_2(1,2,c)| that also follow from the exact count of Section 3 (arXiv pp. 6--11, exact count on p. 11); the package does not state that exact count. The paper also settles three-word codes: Theorem 4 and Corollary 1 give xi_{n,3} = alpha_n with non-attainment (alpha_n = 1 - 2/n for n >= 3, alpha_2 = 1/6), and Theorems 5 and 6 give the limits of rho_n(1,1,c) for n > 2 and of rho_2(1,2,c)."
   - title: "Two properties of prefix codes and uniquely decodable codes"
     authors:
       - "J. Xu"
@@ -61,18 +70,18 @@ sources:
     id: "https://doi.org/10.1051/ita/1986200100891"
     type: paper
     location: "RAIRO Inform. Theor. Appl. 20 (1986), no. 1, 89--96"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Classical background to the density lemma: Theorem 1 and Claim 1 (p. 91) add an unbordered word that is not a factor of C^* to a non-dense code, and the disjoint-block count in the proof of Corollary 3 (p. 95) matches Step 5 of the density lemma in the companion paper (whereas the shipped Lean proof in Density.lean, Woryna/Count.lean, and Woryna/Limit.lean proves the same density limit by union-bounding length-k factors of C^* across all offsets and separately bounding words with long borders)."
+    note: "C11 (Lemma 10, tendsto_card_extending) adapts Theorem 1 with Claim 1 (p. 91) and the proof of Corollary 3 (p. 95). Theorem 1 and Claim 1 add an unbordered word that is not a factor of C^* to a non-dense code; C11 shows for a uniquely decodable code of m >= 1 nonempty words over an alphabet of size b >= 2 with Kraft sum below one that almost every long word can be added. The disjoint-block count in the proof of Corollary 3 is the method of Step 5 of the density lemma in the companion paper. The Lean proves C11 by an argument of its own (Density.lean, Woryna/Count.lean, Woryna/Limit.lean): a union bound over the offsets of length-k factors of C^*, and a separate bound for words with long borders."
   - title: "Two inequalities implied by unique decipherability"
     authors:
       - "B. McMillan"
     id: "https://doi.org/10.1109/TIT.1956.1056818"
     type: paper
     location: "IRE Trans. Inform. Theory 2 (1956), no. 4, 115--116"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Attribution for McMillan's inequality (Kraft sum at most one for uniquely decodable codes), which the companion paper reproves by the power-expansion argument and this package formalizes."
+    note: "C9 (Lemma 8, kraft_mcmillan_tfae) formalizes McMillan's inequality, that a uniquely decodable code has Kraft sum at most one: it is the implication from the first to the third of the three equivalent statements. The Lean takes it from Mathlib; the companion paper proves it by the power-expansion argument. The other implications of C9 are not credited to this work."
   - title: "Full decodable code-word sets"
     authors:
       - "M. P. Schutzenberger"
@@ -80,15 +89,17 @@ sources:
     id: "https://doi.org/10.1109/TIT.1959.1057477"
     type: paper
     location: "IRE Trans. Inform. Theory 5 (1959), no. 1, 12--15"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Classical background to the density lemma (Theorems I--IV, pp. 13--14): proves the equivalence of maximality (full), factor-completeness (completable, i.e. every word appears as a factor of C^*), and Kraft sum 1 for finite uniquely decodable codes. Specifically, Theorem IV (p. 14) argues by contrapositive that if a finite uniquely decodable code has a missing factor not occurring in C^*, appending an unbordered extension of that factor preserves unique decodability (so the code is not maximal); Theorem III (p. 14) uses a disjoint-block avoidance bound analogous to Step 5 of the density lemma in the companion paper (whereas the shipped Lean proof uses offset-by-offset factor counts and a separate long-border bound)."
+    note: "C11 (Lemma 10, tendsto_card_extending) adapts Theorems III and IV (p. 14). Theorems I--IV (pp. 13--14) prove for finite uniquely decodable codes that maximality (full), factor-completeness (completable, i.e. every word appears as a factor of C^*) and Kraft sum 1 are equivalent, so a code with Kraft sum below one can be extended by some word; C11 shows for a uniquely decodable code of m >= 1 nonempty words over an alphabet of size b >= 2 with Kraft sum below one that almost every long word extends it. Theorem IV appends an unbordered extension of a missing factor, and Theorem III uses a disjoint-block avoidance bound analogous to Step 5 of the density lemma in the companion paper. The Lean proves C11 by an argument of its own: offset-by-offset factor counts and a separate long-border bound."
 
-
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/mathdiscoveries/exact-prefix-code-proportion-for-large-alphabets"
+    relationship: adapts
+    note: "Companion Lean 4 formalization of Woryna's prefix-code proportion problem (https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets). FourWordPrefixCodeProportionOnEveryFinite/Woryna/ adapts nine supporting Lean modules (Extend.lean, Factor.lean, Count.lean, Limit.lean, Steps.lean, Sardinas.lean, Counts.lean, Lists.lean, Finite.lean) from ExactPrefixCodeProportionForLargeAlphabets at commit 3ccd7ecccf5e5bdfaa0fcaadc8fad7fd546f228a for counting and extension-density machinery, as itemized with SHA-256 digests in FourWordPrefixCodeProportionOnEveryFinite/Woryna/MANIFEST.sha256."
 
 status:
-  scope: "15 of 15 claims exact in pure-kernel Lean 4 + Mathlib (zero sorry, zero native_decide, standard axioms only): Theorem A (four-word infimum and non-attainment), Theorem B (longest-word reduction, finitary lower bound, and density), eight supporting lemmas (lem:basic through prop:lower), and the two extremal four-letter families."
+  scope: "All 15 compared theorems are exact in pure-kernel Lean 4 + Mathlib (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders): Theorems 1--3 (four-word infimum and non-attainment), Theorem 4 and Theorems 11--12 (longest-word reduction, finitary lower bound, and density), Lemmas 6--10, Lemmas 13--14, Proposition 15, and Proposition 16 (two extremal four-letter families)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -98,56 +109,55 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical proof checking recorded in this archive was performed by the Lean 4 kernel (lake build and FourWordPrefixCodeProportionOnEveryFinite/Verify.lean)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via FourWordPrefixCodeProportionOnEveryFinite/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via FourWordPrefixCodeProportionOnEveryFinite/Verify.lean (zero sorry, zero native_decide, standard axioms only in Solution.lean and the audited library; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 15 formal Lean theorem statements against their informal mathematical statements; the pinned FourWordPrefixCodeProportionOnEveryFinite/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "FourWordPrefixCodeProportionOnEveryFinite"
   theorems:
     - name: "xi_two_four"
-      informal: "Theorem A (1)."
+      informal: "Theorem 1: xi_{2,4} = 1/24."
     - name: "xi_four"
-      informal: "Theorem A (2)."
+      informal: "Theorem 2: xi_{b,4} = (1 - 2/b)^2 for every b >= 3."
     - name: "xi_four_lt_rho"
-      informal: "Theorem A (3): no admissible four-word profile attains the infimum."
+      informal: "Theorem 3: no admissible four-word profile attains xi_{b,4} for any b >= 2."
     - name: "xi_succ"
-      informal: "Theorem B: the longest-word reduction."
+      informal: "Theorem 4: the longest-word reduction."
     - name: "slack_mul_rho_le"
-      informal: "Theorem B (i): the finitary lower bound (drop a longest length)."
+      informal: "Theorem 11: existential finitary lower bound (there exists a positive m-profile L with K_b(L) < 1 and slack_b(L) * rho_b(L) <= rho_b(L'); proved in Reduction.lean by sorting L' and deleting a longest entry)."
     - name: "exists_rho_snoc_lt"
-      informal: "Theorem B (ii): density."
+      informal: "Theorem 12: density upper bound."
     - name: "isUD_subtuple_and_of_isPrefixFree"
-      informal: "Lemma lem:basic (sub-tuples and prefix codes)."
+      informal: "Lemma 6: sub-tuples and prefix codes."
     - name: "prCount_snoc"
-      informal: "Lemma lem:prcount (prefix extensions)."
+      informal: "Lemma 7: prefix extensions."
     - name: "kraft_mcmillan_tfae"
-      informal: "Lemma lem:kraft (Kraft and McMillan)."
+      informal: "Lemma 8: Kraft and McMillan."
     - name: "one_step_bound"
-      informal: "Lemma lem:onestep (one-step bound)."
+      informal: "Lemma 9: one-step bound."
     - name: "tendsto_card_extending"
-      informal: "Lemma lem:density (density of extending words)."
+      informal: "Lemma 10: density of extending words."
     - name: "one_letter_words"
-      informal: "Lemma lem:oneletter (one-letter words and one long word)."
+      informal: "Lemma 13: one-letter words and one long word."
     - name: "binary_one_two"
-      informal: "Lemma lem:binary (binary profile (1, 2, c))."
+      informal: "Lemma 14: binary profile (1, 2, c)."
     - name: "three_word_lower_bound"
-      informal: "Proposition prop:lower (three-word lower bound)."
+      informal: "Proposition 15: three-word lower bound."
     - name: "two_families_at_four"
-      informal: "Section sec:b4 (the two extremal families at four letters)."
+      informal: "Proposition 16: the two extremal families at four letters."
 
 acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to A. Woryna and cited authors in sources."

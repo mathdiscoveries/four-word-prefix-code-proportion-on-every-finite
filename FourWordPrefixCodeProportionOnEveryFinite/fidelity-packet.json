@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
-  "kind": "ourotrix-fidelity-packet",
-  "spec_module": "FourWordPrefixCodeProportionOnEveryFinite.Spec",
+  "kind": "fidelity-packet",
   "theorems": [
     {
       "name": "FourWordPrefixCodeProportionOnEveryFinite.binary_one_two",

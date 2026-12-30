@@ -10,7 +10,7 @@ public import Mathlib.Data.List.GetD
 
 set_option autoImplicit false
 
-/-! The two finite counts of Theorem B, by kernel evaluation of explicit
+/-! The finite count for (3, 2, 1) used in Theorem A, by kernel evaluation of explicit
 collisions and explicit sets of dangling suffixes. -/
 
 @[expose] public section

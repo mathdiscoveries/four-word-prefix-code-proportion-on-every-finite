@@ -74,7 +74,7 @@ theorem xi_succ (b m : ℕ) (hb : 2 ≤ b) (hm : 1 ≤ m) :
     xi b (m + 1) = sInf {r : ℝ | ∃ L : Fin m → ℕ, (∀ i, 0 < L i) ∧
       kraft b m L < 1 ∧ r = slack b m L * rho b m L} := by sorry
 
-/-- Theorem B (i): the finitary lower bound (drop a longest length). -/
+/-- Theorem B (i): existential finitary lower bound (proved in `Reduction.lean` by sorting `L'` and deleting a longest entry). -/
 theorem slack_mul_rho_le (b m : ℕ) (hb : 2 ≤ b) (L' : Fin (m + 1) → ℕ)
     (hL' : Admissible b (m + 1) L') : ∃ L : Fin m → ℕ, (∀ i, 0 < L i) ∧
       kraft b m L < 1 ∧ slack b m L * rho b m L ≤ rho b (m + 1) L' := by sorry
@@ -137,7 +137,7 @@ theorem one_step_bound (b m : ℕ) (hb : 2 ≤ b) (hm : 1 ≤ m) (P : Fin m → 
   sorry
 
 /-- Lemma `lem:density`: for a uniquely decodable code `C = (v_1, ..., v_m)`,
-`m ≥ 1`, with `K_b(C) < 1`, the number `E_c` of `w ∈ X^c` for which `{C, w}`
+`m ≥ 1`, with `K_b(C) < 1`, the number `E_c` of `w ∈ X^c` for which `(C, w)`
 is uniquely decodable satisfies `E_c / b^c → 1`. -/
 theorem tendsto_card_extending (b m : ℕ) (hb : 2 ≤ b) (hm : 1 ≤ m) (L : Fin m → ℕ)
     (hL : ∀ i, 0 < L i) (C : Code b m L) (hC : IsUD C) (hK : kraft b m L < 1) :

@@ -10,9 +10,13 @@ public import FourWordPrefixCodeProportionOnEveryFinite.Sanity
 
 set_option autoImplicit false
 
-/-! Axiom footprints of every public theorem in the library's import closure:
-first the fifteen theorems of `Spec.lean`, then the rest. The kernel gate reads
-this output and requires only `propext`, `Classical.choice` and `Quot.sound`. -/
+/-! Axiom footprints of the 256 explicitly queried public theorems in the implementation
+library (re-exported by `Solution.lean`): first the 15 proved counterparts of the
+`Challenge.lean` theorem statements (which themselves contain intentional `sorry`
+placeholders), then 241 supporting theorems; compiler-generated auxiliary theorems
+listed in the kernel snapshot (such as `kraft.eq_1` and `rho.eq_1`) are not separately
+queried here. The kernel gate reads this output and requires only `propext`,
+`Classical.choice` and `Quot.sound`. -/
 
 #print axioms FourWordPrefixCodeProportionOnEveryFinite.xi_two_four
 #print axioms FourWordPrefixCodeProportionOnEveryFinite.xi_four

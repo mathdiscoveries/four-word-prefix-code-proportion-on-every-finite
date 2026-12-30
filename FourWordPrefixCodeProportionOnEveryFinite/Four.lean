@@ -16,7 +16,7 @@ Lower bounds are for `(1 - K) ρ` on three-word profiles, split into six
 cases, with the chain of Lemma 1 steps in place of the closed form
 of `ρ(a, b)`. The profile `(1,1,c)` uses the count of index sequences
 (`cN ≥ 2^c`), binary `(1,2,c)` uses `cN ≥ 5` for `c ≥ 4` and the exact count
-`|UD_2(1,2,3)| = 20`. Upper bounds are the two-step bound of Theorem 1 at the
+`|UD_2(1,2,3)| = 20`. Upper bounds are the two-step bound `xi_add_le'` (from Theorem B) at the
 profiles `(1,1)` and, for two letters, `(1,2)`. -/
 
 @[expose] public section

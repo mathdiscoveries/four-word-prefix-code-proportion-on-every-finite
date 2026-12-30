@@ -11,7 +11,7 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 set_option autoImplicit false
 
-/-! Core definitions, matching `Spec.lean` with no theorems: ordered
+/-! Core definitions, matching `Challenge.lean` with no theorems: ordered
 codes over `Fin b`, unique decodability, prefix-freeness, the counts, Kraft
 sum, slack, the ratio `rho`, admissibility and Woryna's `xi`. -/
 

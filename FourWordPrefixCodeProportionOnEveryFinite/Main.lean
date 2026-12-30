@@ -9,7 +9,7 @@ public import FourWordPrefixCodeProportionOnEveryFinite.Four
 
 set_option autoImplicit false
 
-/-! The six statements of `Spec.lean`. -/
+/-! Proved implementation counterparts of the first six theorem statements in `Challenge.lean` (re-exported by `Solution.lean`). -/
 
 @[expose] public section
 
@@ -33,7 +33,7 @@ theorem xi_succ (b m : ℕ) (hb : 2 ≤ b) (hm : 1 ≤ m) :
       kraft b m L < 1 ∧ r = slack b m L * rho b m L} :=
   xi_succ_eq hb hm
 
-/-- Theorem B (i): the finitary lower bound (drop a longest length). -/
+/-- Theorem B (i): existential finitary lower bound (proved in `Reduction.lean` by sorting `L'` and deleting a longest entry). -/
 theorem slack_mul_rho_le (b m : ℕ) (hb : 2 ≤ b) (L' : Fin (m + 1) → ℕ)
     (hL' : Admissible b (m + 1) L') : ∃ L : Fin m → ℕ, (∀ i, 0 < L i) ∧
       kraft b m L < 1 ∧ slack b m L * rho b m L ≤ rho b (m + 1) L' :=

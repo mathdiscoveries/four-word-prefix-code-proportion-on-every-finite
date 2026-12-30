@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "four_word_prefix_code_proportion_on_every_finite",
+  "name": "FourWordPrefixCodeProportionOnEveryFinite",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
