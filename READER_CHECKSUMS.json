@@ -624,7 +624,7 @@
     },
     {
       "path": "FourWordPrefixCodeProportionOnEveryFinite/receipt.json",
-      "source_sha256": "caf26a0113e01973e6ee60912ffa968ed4f548391dbed0511966530062d94a61",
+      "source_sha256": "1f930078a02871274f376c6f0559958d0cb31110d607d553739f1879148f1c15",
       "source_lines": 4547,
       "reader_sha256": "e0c57bcddeb2347c526a84245d3eaa4063815b57c4deafc695e96053d426c1d2",
       "reader_lines": 2224,
